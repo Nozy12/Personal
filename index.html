@@ -4,16 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My 24-Hour Day</title>
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef1f6;--face:#ffffff;--bezel:#272b33;--ink:#111827;--mute:#6b7280;--night:#dfe4f0;--accent:#4f46e5;--bad:#dc2626;--card:#fff;--line:#dde2ea;--shadow:rgba(20,30,60,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1117;--face:#161b22;--bezel:#333a46;--ink:#eef0f5;--mute:#8b93a3;--night:#232a3d;--accent:#818cf8;--bad:#f87171;--card:#171c24;--line:#2a313c;--shadow:rgba(0,0,0,.5)}}
 :root[data-theme="dark"]{--bg:#0e1117;--face:#161b22;--bezel:#333a46;--ink:#eef0f5;--mute:#8b93a3;--night:#232a3d;--accent:#818cf8;--bad:#f87171;--card:#171c24;--line:#2a313c;--shadow:rgba(0,0,0,.5)}
 *{-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Satoshi",-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 12px 20px;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope",-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 12px 20px;min-height:100%}
 h1{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:4px 0 0;font-weight:600}
 svg{width:min(90vw,58vh,500px);height:auto}
 #w{border-radius:50%;box-shadow:0 16px 26px calc(min(90vw,58vh,500px)*-.075) var(--shadow);transform:translateZ(0)}
@@ -1716,7 +1715,7 @@ lockAxis($("days"));
 $("days").addEventListener("scroll",()=>{const box=$("days"),i=Math.round(box.scrollLeft/Math.max(1,box.clientWidth))+WK0;const wi=Math.max(WK0,Math.min(WK1,i));$("mon").textContent=weekLabel(wi);$("todayBtn").style.visibility=(selDate!==ymd(new Date())||wi!==0)?"visible":"hidden"},{passive:true});
 
 lockAxis($("rmWk"));
-$("rmWk").addEventListener("scroll",()=>{const w=$("rmWk"),i=Math.round(w.scrollLeft/Math.max(1,w.clientWidth))+RM0;rmWi=Math.max(RM0,Math.min(RM1,i))});
+$("rmWk").addEventListener("scroll",()=>{const w=$("rmWk"),i=Math.round(w.scrollLeft/Math.max(1,w.clientWidth))+RM0;rmWi=Math.max(RM0,Math.min(RM1,i));rmTdShow()});
 render();drawDays();tick();
 
 // ===== Month dropdown (Google-Calendar-like motion) =====
@@ -1890,9 +1889,9 @@ function vgDraw(){
  x.textAlign="center";x.textBaseline="top";
  const fz=Math.min(1.45,Math.max(.9,.85+.3*k)),fade=Math.min(1,Math.max(0,(k-.8)/.5));
  g.nodes.forEach(n=>{const isH=hot&&nb.has(n.id),f=n.kind!=="sub"?1:(isH?1:fade);if(f<=.02)return;const dim=hot&&!nb.has(n.id);x.globalAlpha=f*(dim?.2:(n.done?.55:.95));
-  x.font=(n.kind==="sub"?"500 "+(10*fz).toFixed(1)+"px":n.kind==="type"?"800 "+(12*fz).toFixed(1)+"px":"600 "+(11*fz).toFixed(1)+"px")+" Satoshi,-apple-system,Helvetica,Arial,sans-serif";x.fillStyle=n.kind==="sub"?mute:ink;
+  x.font=(n.kind==="sub"?"500 "+(10*fz).toFixed(1)+"px":n.kind==="type"?"800 "+(12*fz).toFixed(1)+"px":"600 "+(11*fz).toFixed(1)+"px")+" Manrope,-apple-system,Helvetica,Arial,sans-serif";x.fillStyle=n.kind==="sub"?mute:ink;
   let t=n.label||"";const mx=k>1.8?34:22;if(t.length>mx)t=t.slice(0,mx-1)+"…";x.fillText(t,sx(n),sy(n)+rs(n)+4)});
- x.globalAlpha=1;x.textAlign="left";x.textBaseline="alphabetic";x.font="600 11px Satoshi,-apple-system,Helvetica,Arial,sans-serif";x.fillStyle=mute;
+ x.globalAlpha=1;x.textAlign="left";x.textBaseline="alphabetic";x.font="600 11px Manrope,-apple-system,Helvetica,Arial,sans-serif";x.fillStyle=mute;
  const nt=g.nodes.filter(n=>n.kind==="task").length,ns=g.nodes.filter(n=>n.kind==="sub").length;x.fillText(nt+(nt===1?" task":" tasks")+(ns?" · "+ns+(ns===1?" subtask":" subtasks"):""),12,H-12)}
 function vgLoop(g){
  if(vg!==g||!g.canvas.isConnected)return;
@@ -2044,9 +2043,11 @@ function rmTree(x,arr,d,host){
   i.onblur=()=>{if(busy)return;busy=1;if(i.value.trim()){go()}rmAdd=null;rmRender()};
   ar.append(sp,pl,i);host.append(ar)}}
 let RM0=-4,RM1=12,rmWi=0,rmWiFor=null;
+function rmTdShow(){const t=ymd(new Date());$("rmToday").style.display=rmDate===t&&rmWi===weekIdx(t)?"none":""}
+function rmGoToday(){rmDate=ymd(new Date());rmWiFor=null;rmRender()}
 function rmRender(){
  const el=$("rmList");if(!el)return;const R=S.reminders||(S.reminders=[]),day=R.filter(x=>rmDay(x)===rmDate),open=day.filter(x=>!x.done),dn=day.filter(x=>x.done);$("rmLab").textContent=rmLabel(rmDate);
- $("rmCount").textContent=open.length;el.textContent="";$("rmToday").style.display=rmDate===ymd(new Date())?"none":"";
+ $("rmCount").textContent=open.length;el.textContent="";rmTdShow();
  {const wk=$("rmWk"),td=ymd(new Date()),base=weekBase(),cnt={};R.forEach(x=>{if(!x.done){const d=rmDay(x);cnt[d]=(cnt[d]||0)+1}});
   const wr=weekIdx(rmDate);if(rmWiFor!==rmDate){rmWi=wr;rmWiFor=rmDate}
   RM0=Math.min(-4,wr-2,rmWi-1);RM1=Math.max(12,wr+2,rmWi+1);wk.textContent="";
@@ -2063,7 +2064,7 @@ function rmRender(){
 (function(){const i=$("rmIn");if(!i)return;
  const add=()=>{const v=i.value.trim();if(!v)return;(S.reminders=S.reminders||[]).push({id:"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),text:v,done:false,date:rmDate,ts:Date.now()});i.value="";persist();rmRender();i.focus()};
  i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add()}};i.onblur=()=>{if(i.value.trim())add()}})();
-$("rmToday").onclick=()=>{rmDate=ymd(new Date());rmRender()};$("rmPrev").onclick=()=>rmShift(-1);$("rmNext").onclick=()=>rmShift(1);$("rmLab").onclick=()=>{rmDate=ymd(new Date());rmRender()};
+$("rmToday").onclick=rmGoToday;$("rmPrev").onclick=()=>rmShift(-1);$("rmNext").onclick=()=>rmShift(1);$("rmLab").onclick=rmGoToday;
 rmRender();
 
 // ===== Statistics =====
