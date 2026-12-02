@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My 24-Hour Day</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef1f6;--face:#ffffff;--bezel:#272b33;--ink:#111827;--mute:#6b7280;--night:#dfe4f0;--accent:#4f46e5;--bad:#dc2626;--card:#fff;--line:#dde2ea;--shadow:rgba(20,30,60,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1117;--face:#161b22;--bezel:#333a46;--ink:#eef0f5;--mute:#8b93a3;--night:#232a3d;--accent:#818cf8;--bad:#f87171;--card:#171c24;--line:#2a313c;--shadow:rgba(0,0,0,.5)}}
@@ -918,7 +918,12 @@ body.v-lin .vlin{border-left:0;border-right:0;border-radius:0}
 .rmr .rmg.nk{visibility:hidden;pointer-events:none}.rmr .rmg:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .rmr .rmn{flex:none;font-size:12px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
 .rmr .rmx.rms{font-size:20px;opacity:.55;color:var(--mute)}
+.rmr .rmv{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:3px 6px;border-radius:7px;cursor:pointer;color:var(--mute);opacity:.55;overflow:hidden}
+.rmr .rmv svg{width:16px!important;height:16px!important;display:block;pointer-events:none}
+.rmr .rmv input{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;margin:0!important;padding:0!important;border:0!important;cursor:pointer;font-size:16px!important;min-width:0!important}
+@media (hover:hover){.rmr:not(.rma) .rmv{opacity:0}.rmr:not(.rma):hover .rmv,.rmr:not(.rma):focus-within .rmv{opacity:.7}}
 @media (hover:hover){.rmr:not(.rma) .rmx.rms{opacity:0}.rmr:not(.rma):hover .rmx.rms,.rmr:not(.rma):focus-within .rmx.rms{opacity:.7}}
+.digital,.ptime,.mh .hub .digital,.mh .pomo .ptime{font-family:"Montserrat",Manrope,sans-serif!important}
 </style>
 </head>
 <body class="locked">
@@ -1013,13 +1018,13 @@ el("circle",{r:194.5,fill:"var(--bezel)"});
 el("circle",{r:194.5,fill:"url(#bzB)"});
 el("circle",{r:194.2,fill:"none",stroke:"#000","stroke-opacity":.35,"stroke-width":1});
 for(let m=0;m<60;m++){const f=m%5===0,[a,b]=pt(m*6,199.5),[c,e]=pt(m*6,f?204:202);el("line",{x1:a,y1:b,x2:c,y2:e,stroke:"var(--mute)","stroke-width":f?.9:.5});
- if(f){const[x,y]=pt(m*6,213.5),t=el("text",{x,y,"text-anchor":"middle","dominant-baseline":"central","font-size":8.5,fill:"var(--mute)"});t.textContent=m}}
+ if(f){const[x,y]=pt(m*6,213.5),t=el("text",{x,y,"text-anchor":"middle","dominant-baseline":"central","font-family":"Montserrat,sans-serif","font-size":8.5,fill:"var(--mute)"});t.textContent=m}}
 el("circle",{r:192.5,fill:"var(--face)"});
 el("circle",{r:188,fill:"none",stroke:"#000","stroke-opacity":.07,"stroke-width":6});
 el("path",{d:`M${pt(270,168)[0]} ${pt(270,168)[1]} A168 168 0 1 1 ${pt(90,168)[0]} ${pt(90,168)[1]}`,fill:"none",stroke:"var(--night)","stroke-width":11});
 for(let i=0;i<96;i++){const d=i*3.75,hr=i%4===0,[a,b]=pt(d,187),[c,e]=pt(d,hr?180.5:184);
 el("line",{x1:a,y1:b,x2:c,y2:e,stroke:"var(--ink)","stroke-width":hr?1.6:.7,opacity:hr?.9:.4})}
-for(let h=0;h<24;h++){const[x,y]=pt(h*15,167),q=h%6===0,t=el("text",{x,y,"text-anchor":"middle","dominant-baseline":"central","font-size":q?16:11,"font-weight":q?700:500,fill:q?"var(--accent)":"var(--ink)"});t.textContent=String(h).padStart(2,"0")}
+for(let h=0;h<24;h++){const[x,y]=pt(h*15,167),q=h%6===0,t=el("text",{x,y,"text-anchor":"middle","dominant-baseline":"central","font-family":"Montserrat,sans-serif","font-size":q?16:11,"font-weight":q?700:500,fill:q?"var(--accent)":"var(--ink)"});t.textContent=String(h).padStart(2,"0")}
 const pastP=el("path",{fill:"var(--ink)",opacity:.09,"pointer-events":"none"});
 const ringG=el("g",{}),taskG=el("g",{});
 const hh=el("g",{});el("line",{x1:0,y1:14,x2:0,y2:-78,stroke:"var(--ink)","stroke-width":5,"stroke-linecap":"round"},hh);
@@ -2033,7 +2038,11 @@ function rmRow(x,arr,d){
  let aT;const un=()=>{clearTimeout(aT);dl.dataset.arm="";dl.textContent="\u00d7";dl.classList.remove("arm")};
  dl.onclick=()=>{if(!dl.dataset.arm){dl.dataset.arm="1";dl.textContent="Delete?";dl.classList.add("arm");clearTimeout(aT);aT=setTimeout(un,3000);return}clearTimeout(aT);const i=arr.indexOf(x);if(i>=0)arr.splice(i,1);if(rmAdd===x.id)rmAdd=null;persist();rmRender()};
  dl.onblur=()=>setTimeout(un,150);
- r.append(g,c,t);if(kids.length)r.append(mk("span","rmn",kids.filter(z=>z.done).length+"/"+kids.length));r.append(ad,dl);return r}
+ r.append(g,c,t);if(kids.length)r.append(mk("span","rmn",kids.filter(z=>z.done).length+"/"+kids.length));r.append(ad);
+ if(!d){const mv=mk("label","rmv"),di=mk("input");di.type="date";di.value=rmDay(x);di.setAttribute("aria-label","Move to another date");mv.title="Move to another date";
+  mv.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';mv.append(di);
+  di.onchange=()=>{const v=di.value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||v===rmDay(x))return;x.date=v;x.ts=Date.now();persist();rmDate=v;rmRender()};r.append(mv)}
+ r.append(dl);return r}
 function rmTree(x,arr,d,host){
  host.append(rmRow(x,arr,d));const kids=x.subs||[];
  if(kids.length&&(!x.c||rmAdd===x.id))kids.forEach(k=>rmTree(k,kids,d+1,host));
