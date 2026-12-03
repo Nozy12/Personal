@@ -760,6 +760,12 @@ body:not(.v-week):not(.v-lin):not(.v-graph) #vwx{display:none}
 .tsr .tsx{opacity:.55;border-radius:6px;font-size:18px;transition:opacity .12s,background .12s}
 .tsr .tsx:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);opacity:1}
 .tsr .tsx.arm{opacity:1}
+.tsg{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:28px;margin-right:-4px;color:var(--mute);opacity:.5;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;border-radius:6px}.tsg:hover{opacity:1;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.tsg svg{pointer-events:none;display:block;width:10px!important;height:15px!important}
+@media (hover:hover){.tsr .tsg,.srow .tsg{opacity:0}.tsr:hover .tsg,.srow:hover .tsg{opacity:.6}}
+.tsr.drg,.srow.drg{opacity:.35}
+.sgh{position:fixed;z-index:60;pointer-events:none;box-sizing:border-box;padding:5px 12px;border-radius:9px;background:var(--card);color:var(--ink);font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.22);border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.96}
+.sdl{position:absolute;height:2px;border-radius:2px;background:var(--accent);pointer-events:none;z-index:4}
 @media (hover:hover){.tsr:not(.tsa) .tsx{opacity:0}.tsr:not(.tsa):hover .tsx,.tsr:not(.tsa):focus-within .tsx,.tsr .tsx.arm{opacity:.7}.tsr:not(.tsa) .tsx:hover{opacity:1}}
 .tsr.tsa:hover{background:transparent}
 .tsr.tsa .tsp{width:17px;margin:0 3px 0 2px;color:var(--mute);font-weight:400;font-size:20px}
@@ -1316,7 +1322,7 @@ function drawSubs(){
  const V=subView(t,selDate);if(!V.subs)V.subs=[];$("stTitle").textContent="Subtasks · "+t.name;
  const L=$("stList");L.innerHTML="";
  if(!V.subs.length)L.innerHTML='<div class="empty">No subtasks yet.</div>';
- V.subs.forEach(x=>{const r=document.createElement("div");r.className="srow";
+ L.style.position="relative";const vr=[];V.subs.forEach(x=>{const r=document.createElement("div");r.className="srow";const ent={x,r,arr:V.subs,d:0,path:[x]},gp=subGrip();vr.push(ent);subDnd(gp,ent,vr,L,()=>V.subs,()=>{if(V.commit)V.commit();persist();drawSubs();render()});r.append(gp);
   const c=document.createElement("input");c.type="checkbox";c.checked=!!x.done;c.onchange=()=>{x.done=c.checked;if(V.commit)V.commit();persist();drawSubs();render()};
   const s=document.createElement("span");s.textContent=x.text;if(x.done)s.className="dn";
   const d=document.createElement("button");d.className="del";d.textContent="\u00d7";d.onclick=()=>{V.subs=V.subs.filter(z=>z.id!==x.id);if(V.commit)V.commit();persist();drawSubs();render()};
@@ -1615,18 +1621,43 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||tpId==null)return;c
 function closeTask(){nbClose();
  if(tpNote){const n=S.notes.find(x=>x.id===tpId);if(n){const empty=!n.name&&(n.blocks||[]).every(b=>b.type==="p"&&!b.text);if(empty)S.notes=S.notes.filter(x=>x!==n);else n.ts=Date.now()}}
  tpId=null;tpPath=[];$("tpage").classList.remove("open");clearTimeout(nbSave);persist();if(tpNote){tpNote=false;notesRender()}}
+function subGrip(){
+ const g=document.createElement("span");g.className="tsg";g.setAttribute("role","button");g.setAttribute("aria-label","Drag to move");g.title="Drag to move";
+ g.innerHTML='<svg viewBox="0 0 12 18" width="10" height="15" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="4" r="1.5"/><circle cx="8.5" cy="4" r="1.5"/><circle cx="3.5" cy="9" r="1.5"/><circle cx="8.5" cy="9" r="1.5"/><circle cx="3.5" cy="14" r="1.5"/><circle cx="8.5" cy="14" r="1.5"/></svg>';return g}
+function subDnd(g,ent,vrows,host,rootFn,done){
+ g.onpointerdown=e=>{
+  const sub=new Set(),col=it=>{sub.add(it);(it.subs||[]).forEach(col)};col(ent.x);
+  const cand=vrows.filter(o=>!sub.has(o.x));if(!cand.length)return;
+  e.preventDefault();e.stopPropagation();try{g.setPointerCapture(e.pointerId)}catch(_){}
+  const hr=host.getBoundingClientRect(),rc=cand.map(o=>o.r.getBoundingClientRect()),x0=e.clientX,y0=e.clientY,d0=ent.d,r0=ent.r.getBoundingClientRect(),bl=vrows[0].r.getBoundingClientRect().left;
+  const gh=document.createElement("div");gh.className="sgh";gh.textContent=ent.x.text||"";gh.style.left=r0.left+"px";gh.style.top=r0.top+"px";gh.style.width=Math.min(r0.width,260)+"px";document.body.appendChild(gh);
+  vrows.forEach(o=>{if(sub.has(o.x))o.r.classList.add("drg")});
+  const ind=document.createElement("div");ind.className="sdl";ind.hidden=true;host.appendChild(ind);let tgt=null;
+  const mv=ev=>{gh.style.top=(ev.clientY+14)+"px";
+   let n=0;while(n<cand.length&&rc[n].top+rc[n].height/2<ev.clientY)n++;
+   const p=n?cand[n-1]:null,c=n<cand.length?cand[n]:null,dmax=p?p.d+1:0,dmin=c?c.d:0;
+   let d=d0+Math.round((ev.clientX-x0)/22);d=Math.max(Math.min(dmin,dmax),Math.min(dmax,d));
+   tgt={p,c,d};const y=c?rc[n].top:(p?rc[n-1].bottom:rc[0].top);
+   ind.hidden=false;ind.style.top=(y-hr.top-1)+"px";ind.style.left=(bl-hr.left+d*22)+"px";ind.style.width=Math.max(20,hr.width-(bl-hr.left)-d*22)+"px"};
+  const end=ok=>{g.removeEventListener("pointermove",mv);g.removeEventListener("pointerup",up);g.removeEventListener("pointercancel",cn);
+   gh.remove();ind.remove();vrows.forEach(o=>o.r.classList.remove("drg"));
+   if(ok&&tgt){const root=rootFn(),{p,c,d}=tgt,i0=ent.arr.indexOf(ent.x);if(i0<0)return;ent.arr.splice(i0,1);
+    let arr,idx;if(c&&c.d===d){arr=c.arr;idx=arr.indexOf(c.x)}else if(!p){arr=root;idx=0}else if(d>p.d){arr=p.x.subs||(p.x.subs=[]);idx=arr.length;p.x.c=0}else{const anc=p.path[d];arr=d?p.path[d-1].subs:root;idx=arr.indexOf(anc)+1}
+    arr.splice(idx,0,ent.x);done()}};
+  const up=()=>end(true),cn=()=>end(false);
+  g.addEventListener("pointermove",mv);g.addEventListener("pointerup",up);g.addEventListener("pointercancel",cn)}}
 function tpSubs(t,draft){
  const box=mk("div","tpsubs"),h=mk("h4"),list=mk("div"),ar=mk("div","tsr tsa"),pl=mk("span","tsp","+"),ai=mk("input","tst");
  ai.type="text";ai.placeholder="Add a subtask";ai.maxLength=60;ai.setAttribute("aria-label","Add a subtask");ar.append(pl,ai);box.append(h,list,ar);
- const sv=draft?()=>{}:()=>{if(t.commit)t.commit();persist()},rr=draft?()=>{}:()=>{tpSkip=1;try{render()}finally{tpSkip=0}},open=new Set();let fid=null;const nid=()=>Date.now()+Math.random();
+ const sv=draft?()=>{}:()=>{if(t.commit)t.commit();persist()},rr=draft?()=>{}:()=>{tpSkip=1;try{render()}finally{tpSkip=0}},open=new Set(),vrows=[];let fid=null;const nid=()=>Date.now()+Math.random();
  const cnt=a=>{let n=0,d=0;a.forEach(x=>{n++;if(x.done)d++});return[d,n]};
  const draw=()=>{const a=t.subs=t.subs||[],[dn,n]=cnt(a);
   h.innerHTML="";h.append(mk("span","","Subtasks"));if(n)h.append(mk("i","",dn+"/"+n));
-  list.innerHTML="";rows(a,list,0);
+  list.innerHTML="";list.style.position="relative";vrows.length=0;rows(a,list,0,[]);
   if(fid!=null){const el=list.querySelector('[data-add="'+fid+'"]');fid=null;if(el)el.focus()}};
  const upd=()=>{sv();draw();rr()};
- const rows=(arr,host,d)=>{
-  arr.forEach(x=>{const r=mk("div","tsr"),c=document.createElement("input");r.style.marginLeft=d*22+"px";
+ const rows=(arr,host,d,pp)=>{
+  arr.forEach(x=>{const r=mk("div","tsr"),c=document.createElement("input"),ent={x,r,arr,d,path:pp.concat(x)},gp=subGrip();vrows.push(ent);subDnd(gp,ent,vrows,list,()=>t.subs,upd);r.style.marginLeft=d*22+"px";
    c.type="checkbox";c.checked=!!x.done;c.setAttribute("aria-label","Done");
    const tx=mk("input","tst"+(x.done?" dn":""));tx.type="text";tx.value=x.text;tx.maxLength=60;tx.setAttribute("aria-label","Subtask");
    const ad=mk("button","tsx tsb","+");ad.type="button";ad.setAttribute("aria-label","Add a sub-subtask");
@@ -1642,14 +1673,14 @@ function tpSubs(t,draft){
    const kids=x.subs||[],tg=mk("button","tsc"+(kids.length?"":" nk"));tg.type="button";tg.setAttribute("aria-label","Show or hide subtasks");tg.setAttribute("aria-expanded",String(!x.c));tg.tabIndex=kids.length?0:-1;
    tg.innerHTML='<svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M4 2l5 4-5 4z"/></svg>';if(!x.c)tg.classList.add("on");
    tg.onclick=()=>{if(!kids.length)return;x.c=x.c?0:1;sv();draw()};
-   r.append(tg,c,tx);if(x.c&&kids.length){const dn=kids.filter(z=>z.done).length;r.append(mk("span","tsn",dn+"/"+kids.length))}r.append(ad,dl);host.append(r);
+   r.append(gp,tg,c,tx);if(x.c&&kids.length){const dn=kids.filter(z=>z.done).length;r.append(mk("span","tsn",dn+"/"+kids.length))}r.append(ad,dl);host.append(r);
    if(open.has(x.id)){const ar2=mk("div","tsr tsa"),i2=mk("input","tst");ar2.style.marginLeft=(d+1)*22+"px";i2.type="text";i2.placeholder="Add a subtask";i2.maxLength=60;i2.dataset.add=x.id;i2.setAttribute("aria-label","Add a subtask to "+x.text);
     ar2.append(mk("span","tsp","+"),i2);
     const go=()=>{const v=i2.value.trim();if(!v)return false;i2.value="";(x.subs=x.subs||[]).push({id:nid(),text:v,done:false});fid=x.id;upd();return true};
     i2.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}else if(e.key==="Escape"){e.stopPropagation();if(!(x.subs||[]).length)open.delete(x.id);draw()}};
     i2.onblur=()=>{if(i2.value.trim()){fid=null;go()}};
-    host.append(ar2);rows(x.subs||[],host,d+1)}
-   else if(kids.length&&!x.c)rows(x.subs,host,d+1)})};
+    host.append(ar2);rows(x.subs||[],host,d+1,ent.path)}
+   else if(kids.length&&!x.c)rows(x.subs,host,d+1,ent.path)})};
  const add=()=>{const v=ai.value.trim();if(!v)return;(t.subs=t.subs||[]).push({id:nid(),text:v,done:false});ai.value="";sv();draw();rr();ai.focus()};
  ai.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add()}};ai.onblur=()=>{if(ai.value.trim())add()};
  draw();return box}
