@@ -152,6 +152,20 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .tab{flex:1;max-width:210px;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;border-radius:14px;padding:7px 0 5px;color:var(--mute);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 .tab.on{color:var(--accent)}
 .tabs svg.ti{width:22px;height:22px;filter:none}
+/* Pomodoro as a main tab */
+.pmp{display:none;flex-direction:column;gap:12px;width:100%;max-width:460px}
+body.pmtab .pmp{display:flex}
+body.pmtab>*:not(.tabs):not(.pmp):not(.ov):not(.toast):not(.tip):not(.stt):not(.greet):not(script):not(link){display:none!important}
+.pmp h2.st-h{margin:4px 2px 0;font-size:26px;font-weight:800}
+.pmp .mcard{box-sizing:border-box;padding:28px 16px}
+.pmp .pomo{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;padding:0}
+.pmp .prow1{justify-content:center}.pmp .prow2{gap:20px}
+.pmp .ptime{font-size:64px;line-height:1}
+.pmp .pb{width:56px;height:56px}.pmp .pb svg{width:24px!important;height:24px!important}
+.tab{position:relative}
+.tab.run{color:#f97316}.tab.run[data-m=short],.tab.run[data-m=long]{color:#12a150}
+.tab.run::after{content:"";position:absolute;top:6px;left:calc(50% + 7px);width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 2px var(--card);animation:pmpulse 1.6s ease-in-out infinite}
+.mh .hub .hl .digital{grid-column:1}
 body.only .tabs{display:none}
 .statp{display:none;flex-direction:column;gap:12px;width:100%;max-width:460px}
 body.stats .statp{display:flex}
@@ -298,6 +312,7 @@ body.stats>*:not(.tabs):not(.statp):not(.ov):not(.toast):not(.tip):not(.stt):not
 .stbl th.srt{cursor:pointer;user-select:none;-webkit-user-select:none;white-space:nowrap}.stbl th.srt:hover{color:var(--ink)}.stbl th .ar{font-size:10px;margin-left:3px;color:var(--mute);opacity:.55;font-weight:400}.stbl th .ar.on{color:var(--accent);opacity:1;font-size:9px}
 
 .tpage{position:fixed;inset:0;z-index:5;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+.tpage{inset:0 0 var(--tabh,68px) 0}
 .tpage.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .tpin{max-width:680px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 18px calc(40px + env(safe-area-inset-bottom,0px))}
 .tptop{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0 10px;margin:0 -2px}
@@ -465,6 +480,8 @@ button,input,select,textarea,svg text{font-family:inherit}
 .hgrp .hn{flex:1;min-width:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hgrp .hrt{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}.hgrp .hrt b{color:var(--ink);font-size:14px;font-weight:800}
 .hgrp+.hrow{margin-top:10px}
+.hrow.hsub{margin:5px 0 0}.hrow.hsub .hhd{font-size:12.5px;margin-bottom:3px}.hrow.hsub .hhd i{width:6px;height:6px;opacity:.7}.hrow.hsub .hhd .hn{font-weight:600;color:var(--mute)}.hrow.hsub .hhd .hrt b{font-size:12.5px}
+.hrow.hsub .hstrip .hc{height:8px;border-radius:3px;font-size:9px}.hrow.hsub .hstrip.wide .hc{height:16px;border-radius:5px}
 .sheet .lbl{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--mute)}
 .sheet .sec{gap:0;padding:6px 16px;border-radius:18px}
 .sheet .sec>.f{padding:10px 0}
@@ -945,7 +962,7 @@ body.v-lin .vlin{border-left:0;border-right:0;border-radius:0}
   <div class="gf">Sign in to continue. Your tasks are private to your account.</div>
  </div>
 </div>
-<header class="mh"><div class="mhl"><div class="mht"><h1 aria-label="My24hour"><span>My</span><span class="l24" aria-hidden="true">24</span></h1><div class="mhd" id="mhDate"></div></div></div><div class="hub"><div class="hl"><button class="pmbtn" id="pmBtn" type="button" data-m="focus" aria-label="Pomodoro timer" aria-haspopup="dialog" title="Pomodoro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></svg></button><div class="digital" id="dig">--:--:--</div><div class="now" id="now"></div></div></div></header>
+<header class="mh"><div class="mhl"><div class="mht"><h1 aria-label="My24hour"><span>My</span><span class="l24" aria-hidden="true">24</span></h1><div class="mhd" id="mhDate"></div></div></div><div class="hub"><div class="hl"><div class="digital" id="dig">--:--:--</div><div class="now" id="now"></div></div></div></header>
 <div class="dayhead"><button class="monb" id="monb" aria-haspopup="true" aria-expanded="false" aria-controls="mcal"><span id="mon"></span><span class="car"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><span class="wkc"><button class="today" id="todayBtn">Today</button><div class="vsw"><button class="mode" id="mode" type="button" aria-haspopup="true" aria-expanded="false"><span id="modeL">Watch</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="vmenu" id="vmenu" hidden><button type="button" class="vmi" data-v="watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg><span><b>Watch</b><i>24-hour dial</i></span></button><button type="button" class="vmi" data-v="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M9 10v10M15 10v10M8 3v4M16 3v4"/></svg><span><b>Week</b><i>Google Calendar 7-day view</i></span></button><button type="button" class="vmi" data-v="lin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/><rect x="6" y="6" width="6" height="4" rx="1.5" fill="currentColor"/><rect x="11" y="14" width="7" height="4" rx="1.5" fill="currentColor"/></svg><span><b>Linear</b><i>Daily bar tracker</i></span></button><button type="button" class="vmi" data-v="graph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8 8l3 8M16.2 8l-3 8M8.4 7h7.2"/></svg><span><b>Graph</b><i>Tasks as a network</i></span></button></div></div></span></div>
 <div class="mcw" id="mcw"><div class="mcclip"><div class="mcal" id="mcal"></div></div></div>
 <div class="days" id="days"></div>
@@ -958,18 +975,19 @@ body.v-lin .vlin{border-left:0;border-right:0;border-radius:0}
 <div class="days rmwk" id="rmWk" role="group" aria-label="Pick a day"></div>
 <div class="mcard rmcard"><div id="rmList"></div><div class="rmr rma"><span class="rmp" aria-hidden="true">+</span><input type="text" class="rmt" id="rmIn" placeholder="New reminder" maxlength="120" aria-label="New reminder"></div></div>
 <div class="mcard ncard"><div class="lhd"><h2>Notes</h2><button class="addp" id="nNew" type="button" aria-label="New note" title="New note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div><div class="nlist" id="nList"></div></div></section>
+<section class="pmp" id="pmp" aria-label="Pomodoro"><h2 class="st-h">Pomodoro</h2><div class="mcard"><div class="pomo" id="pomo" data-m="focus"><div class="prow1"><button class="plab" id="pLab" title="Change mode"></button><button class="pb" id="pRs" aria-label="Reset" title="Reset" hidden>↺</button></div><div class="prow2"><button class="ptime" id="pT" title="Edit timer" aria-label="Edit timer durations">25:00</button><button class="pb" id="pGo" aria-label="Start"></button></div></div></div></section>
 <section class="menup" id="menup" aria-label="Profile"><h2 class="st-h">Profile</h2><div class="mcard"><div class="acct" id="acct"><div class="pf"><span class="pfav" id="pfAv"></span><div class="pft"><b id="pfName"></b><span id="pfMail"></span></div></div><span id="acctMsg"></span><button id="acctBtn">Sign out</button></div><p class="mnote">Sign-in isn’t available here.</p></div><div class="mcard" id="gcCard" hidden><div class="mct">Google Calendar</div><p class="mnote" id="gcMsg" style="display:block"></p><button class="gcb" id="gcBtn" type="button">Connect</button></div></section>
 <div class="stt" id="stt" role="tooltip"></div>
 <div class="selbar" id="selbar" hidden><span id="selN" aria-live="polite"></span><button id="selX" type="button">Cancel</button><button id="selAll" type="button">All</button><button id="selDone" type="button">Done</button><button id="selType" type="button">Type</button><button id="selDel" type="button" class="d">Delete</button><div class="selmenu" id="selmenu" hidden></div></div>
 <nav class="tabs" id="tabs">
- <button class="tab on" id="tabDay" aria-pressed="true"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Day</span></button>
+ <button class="tab" id="tabPomo" data-m="focus" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></svg><span>Pomodoro</span></button>
  <button class="tab" id="tabFocus" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="7" r="2"/><path d="M10 7h10"/><circle cx="5" cy="17" r="2"/><path d="M10 17h10"/></svg><span>Reminders</span></button>
+ <button class="tab on" id="tabDay" aria-pressed="true"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Day</span></button>
  <button class="tab" id="tabStats" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>Statistics</span></button>
  <button class="tab" id="tabMenu" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profile</span></button>
 </nav>
 <div class="tpage" id="tpage" aria-label="Task page"></div>
 <div class="ov" id="ovDel"><div class="sheet dlg"><h3 id="dTitle">Delete type?</h3><p id="dText"></p><div class="btns"><button class="cancel" id="dNo">Cancel</button><button class="save del" id="dYes">Delete</button></div></div></div>
-<div class="ov" id="ovPmo"><div class="sheet pmsheet"><div class="grab"></div><div class="shh"><h3>Pomodoro</h3><button class="xc" id="pmoX" aria-label="Close">✕</button></div><div class="pomo" id="pomo" data-m="focus"><div class="prow1"><button class="plab" id="pLab" title="Change mode"></button><button class="pb" id="pRs" aria-label="Reset" title="Reset" hidden>↺</button></div><div class="prow2"><button class="ptime" id="pT" title="Edit timer" aria-label="Edit timer durations">25:00</button><button class="pb" id="pGo" aria-label="Start"></button></div></div></div></div>
 <div class="ov" id="ovPm"><div class="sheet dlg"><h3>Timer settings</h3>
 <div class="pmrow"><label for="pmF"><i style="background:var(--accent)"></i>Focus</label><input type="number" id="pmF" min="1" max="180" inputmode="numeric"><span>min</span></div>
 <div class="pmrow"><label for="pmS"><i style="background:#12a150"></i>Break</label><input type="number" id="pmS" min="1" max="60" inputmode="numeric"><span>min</span></div>
@@ -1795,7 +1813,7 @@ function pomoRender(){
  const lab=PN[pm.mode]+(pm.done&&pm.mode==="focus"?" · 🍅"+pm.done:"");
  const sig=t+"|"+lab+"|"+pm.run+"|"+(r!==full);
  if(sig!==pLast){pLast=sig;$("pT").textContent=t;$("pLab").textContent=lab;$("pGo").innerHTML=pm.run?ICON_PAUSE:ICON_PLAY;$("pGo").setAttribute("aria-label",pm.run?"Pause":"Start");$("pGo").title=pm.run?"Pause":"Start";$("pRs").hidden=!(pm.run||r!==full||pm.mode!=="focus");$("pLab").disabled=pm.run;
-  document.title=pm.run?t+" · "+PN[pm.mode]:"My 24-Hour Day";{const bt=$("pmBtn");bt.classList.toggle("run",pm.run);bt.dataset.m=pm.mode;bt.title=pm.run?"Pomodoro \u00b7 "+t:"Pomodoro"}}}
+  document.title=pm.run?t+" · "+PN[pm.mode]:"My 24-Hour Day";{const bt=$("tabPomo");bt.classList.toggle("run",pm.run);bt.dataset.m=pm.mode}}}
 function pomoAlert(msg){
  const T=$("toast");T.innerHTML="";const s=document.createElement("span");s.textContent="🍅 "+msg;const b=document.createElement("button");b.textContent="OK";b.onclick=()=>T.classList.remove("open");T.append(s,b);T.classList.add("open");
  try{navigator.vibrate&&navigator.vibrate([300,120,300,120,300])}catch(e){}
@@ -1814,8 +1832,6 @@ $("pRs").onclick=()=>{pomoSet("focus");pomoSave();pomoRender()};
 const pmIn={focus:"pmF",short:"pmS",long:"pmL"};
 function pomoOpenCfg(){Object.keys(pmIn).forEach(k=>$(pmIn[k]).value=PM[k]);$("pmE").value=PCFG.every;$("ovPm").classList.add("open")}
 $("pT").onclick=pomoOpenCfg;
-$("pmBtn").onclick=()=>$("ovPmo").classList.add("open");$("pmoX").onclick=()=>$("ovPmo").classList.remove("open");$("ovPmo").onclick=e=>{if(e.target===$("ovPmo"))$("ovPmo").classList.remove("open")};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ovPm").classList.contains("open"))$("ovPmo").classList.remove("open")});
 $("pmNo").onclick=()=>$("ovPm").classList.remove("open");
 $("ovPm").onclick=e=>{if(e.target===$("ovPm"))$("ovPm").classList.remove("open")};
 $("pmDef").onclick=()=>{$("pmF").value=PDEF.focus;$("pmS").value=PDEF.short;$("pmL").value=PDEF.long;$("pmE").value=PDEF.every};
@@ -2191,7 +2207,7 @@ function renderStats(){
 
  // task status: one whole split into four parts -> tall segmented bar + a row per status with its figures
  const SC={done:"#12a150",now:"#0a7cff",up:"#6b7280",missed:"#dc2626"},SG={done:"✓",now:"●",up:"○",missed:"✕"},order=["done","now","up","missed"],tot=d.count;
- const c0=stCard("Task status","Done is ticked; missed means the time has passed without a tick");
+ const c0=stCard("Task status");
  if(stView==="table")c0.append(stTable(["Status","Tasks","Share"],order.map(s=>[{name:STN[s],color:SC[s]},d.stat[s],Math.round(d.stat[s]/tot*100)+"%"])));
  else{
   const bar=mk("div","segbar");bar.setAttribute("role","img");bar.setAttribute("aria-label",order.map(s=>STN[s]+" "+d.stat[s]).join(", "));
@@ -2220,10 +2236,13 @@ function renderStats(){
    tasks.sort((a,b)=>tix(a.typeId)-tix(b.typeId)||a.start-b.start);
    const nowD=new Date(),SC2={done:"#12a150",now:"#0a7cff",up:"#6b7280",missed:"#dc2626"},SG2={done:"✓",now:"●",up:"",missed:"✕"};
    const rowsD=tasks.map(t=>{const cells=days.map(ds=>onDay(t,ds)?statusOf(t,ds,nowD):null),c={done:0,now:0,up:0,missed:0};cells.forEach(s=>{if(s)c[s]++});
-    const ty=S.types.find(x=>x.id===t.typeId)||{name:"",color:"#888888"};return{t,cells,c,col:t.color||ty.color,ty}});
-   const c4=stCard("Tasks by day","Did you do each task? Filled = done, outlined = missed, faint = still to come");
+    const ty=S.types.find(x=>x.id===t.typeId)||{name:"",color:"#888888"},subs=[],wk=(a,dp)=>(a||[]).forEach(x=>{
+     const sc=cells.map((ts,i)=>{if(!ts)return null;const ds=days[i],dn=isRepT(t)?!!(t.sd&&t.sd[ds]&&t.sd[ds][x.id]):!!x.done;return dn?"done":(ds<today?"missed":(ts==="up"||ts==="now"?ts:"missed"))}),sc2={done:0,now:0,up:0,missed:0};sc.forEach(v=>{if(v)sc2[v]++});
+     subs.push({x,dp,cells:sc,c:sc2});wk(x.subs,dp+1)});wk(t.subs,0);
+    return{t,cells,c,col:t.color||ty.color,ty,subs}});
+   const c4=stCard("Tasks by day");
    const fin=r=>r.c.done+r.c.missed;
-   if(stView==="table")c4.append(stTable(["Task","Type","Done","Missed","To come","Rate"],rowsD.map(r=>[{name:r.t.name,color:r.col},r.ty,r.c.done,r.c.missed,r.c.up+r.c.now,fin(r)?Math.round(r.c.done/fin(r)*100)+"%":"–"])));
+   if(stView==="table")c4.append(stTable(["Task","Type","Done","Missed","To come","Rate"],rowsD.flatMap(r=>[[{name:r.t.name,color:r.col},r.ty.name||"Other",r.c.done,r.c.missed,r.c.up+r.c.now,fin(r)?Math.round(r.c.done/fin(r)*100)+"%":"–"]].concat(r.subs.map(q=>[{name:r.t.name+" \u203a "+q.x.text,color:r.col},"",q.c.done,q.c.missed,q.c.up+q.c.now,fin(q)?Math.round(q.c.done/fin(q)*100)+"%":"–"])))));
    else{
     const lg=mk("div","hleg");[["d","Done"],["m","Missed"],["u","To come"],["n","In progress"]].forEach(([k,n])=>{const s=mk("span"),i=mk("i","hc "+k);s.append(i,document.createTextNode(n));lg.append(s)});c4.append(lg);
     const ax=mk("div","hax");ax.style.gridTemplateColumns="repeat("+days.length+",1fr)";
@@ -2241,63 +2260,25 @@ function renderStats(){
       if(s){if(days.length===7)c.textContent=SG2[s];
        ttBind(c,parse(days[i]).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}),[{color:SC2[s],val:STN[s],name:r.t.name}])}
       st.append(c)});
-     w.append(st);c4.append(w)})}
+     w.append(st);c4.append(w);
+     r.subs.forEach(q=>{const w2=mk("div","hrow hsub"),h2=mk("div","hhd"),d2=mk("i");d2.style.background=r.col;
+      const rt2=mk("span","hrt");rt2.append(mk("b",null,fin(q)?q.c.done+"/"+fin(q):"–"));
+      h2.append(d2,mk("span","hn",q.x.text),rt2);h2.style.paddingLeft=(q.dp+1)*14+"px";w2.append(h2);
+      const st2=mk("div","hstrip"+(days.length===7?" wide":""));st2.style.gridTemplateColumns="repeat("+days.length+",1fr)";
+      q.cells.forEach((v,i)=>{const c=mk("div","hc"+(v?" "+{done:"d",missed:"m",up:"u",now:"n"}[v]:" x"));
+       if(v){if(days.length===7)c.textContent=SG2[v];ttBind(c,parse(days[i]).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}),[{color:SC2[v],val:STN[v],name:q.x.text}])}
+       st2.append(c)});
+      w2.append(st2);c4.append(w2)})})}
    root.append(c4)}
- // time by type: ranked bars (value at the tip), bars on one baseline
- const ranked=d.types.filter(t=>d.byType[t.id].min>0).sort((a,b)=>d.byType[b.id].min-d.byType[a.id].min),maxM=d.byType[ranked[0].id].min;
- const c1=stCard("Time by type","Share of planned time");
- if(stView==="table"){
-  c1.append(stTable(["Type","Time","Share","Tasks"],ranked.map(t=>[t,sH(d.byType[t.id].min),Math.round(d.byType[t.id].min/d.total*100)+"%",d.byType[t.id].n]),ranked.map(t=>[t.name,d.byType[t.id].min])))
- }else ranked.forEach(t=>{
-  const m=d.byType[t.id].min,r=mk("div","brow"),nm=mk("div","nm"),dot=mk("i"),tr=mk("div","tr"),bar=mk("div","bar"),val=mk("div","val");
-  dot.style.background=t.color;nm.append(dot,mk("span",null,t.name));
-  bar.style.background=t.color;bar.style.width="calc((100% - 96px) * "+(m/maxM).toFixed(4)+")";bar.style.minWidth="3px";
-  val.append(document.createTextNode(sHc(m)),mk("small",null,Math.round(m/d.total*100)+"%"));
-  tr.append(bar,val);r.append(nm,tr);
-  ttBind(r,t.name,[{color:t.color,val:sH(m),name:Math.round(m/d.total*100)+"% · "+d.byType[t.id].n+(d.byType[t.id].n===1?" task":" tasks")}]);
-  c1.append(r)});
- root.append(c1);
- // by day: stacked columns (week / month)
- if(days.length>1){
-  const best=d.perDay.reduce((a,b)=>b.min>a.min?b:a),bl=parse(best.ds).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
-  const c2=stCard("By day","Busiest: "+bl+" · "+sH(best.min));
-  if(stView==="table"){
-   c2.append(stTable(["Day","Planned","Tasks"],d.perDay.map(r=>[parse(r.ds).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}),sH(r.min),S.tasks.filter(t=>onDay(t,r.ds)).length]),d.perDay.map(r=>[r.ds,r.min])))
-  }else{
-   const mx=Math.max(...d.perDay.map(r=>r.min))/60,yMax=Math.max(2,Math.ceil(mx/2)*2),H=150;
-   const cc=mk("div","cc"),yax=mk("div","yax");
-   [yMax,yMax/2,0].forEach(v=>yax.append(mk("span",null,v+" h")));
-   const plot=mk("div","plot");
-   [0,50,100].forEach(pc=>{const g=mk("div","gl");g.style.bottom="calc("+pc+"% - "+(pc===100?1:0)+"px)";plot.append(g)});
-   const cols=mk("div","cols");
-   d.perDay.forEach(r=>{
-    const slot=mk("div","slot"),stk=mk("div","stk"),rows=[];
-    d.types.forEach(t=>{const m=r.types[t.id]||0;if(!m)return;
-     const s=mk("div");s.style.background=t.color;s.style.height=(m/60/yMax*H).toFixed(1)+"px";stk.append(s);rows.push({color:t.color,val:sH(m),name:t.name})});
-    slot.append(stk);
-    ttBind(slot,parse(r.ds).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})+" · "+sH(r.min),rows.length?rows:[{color:"#888",val:"0 h",name:"Nothing planned"}]);
-    cols.append(slot)});
-   plot.append(cols);cc.append(yax,plot);c2.append(cc);
-   const xa=mk("div","xax");
-   d.perDay.forEach((r,i)=>{const dt=parse(r.ds),s=mk("span",r.ds===today?"td":"");
-    s.textContent=days.length===7?dt.toLocaleDateString(undefined,{weekday:"short"}).slice(0,3):((dt.getDate()%5===0||i===0)?dt.getDate():"");xa.append(s)});
-   c2.append(xa);
-   const lg=mk("div","lgd");d.types.filter(t=>d.byType[t.id].min>0).forEach(t=>{const s=mk("span"),i=mk("i");i.style.background=t.color;s.append(i,document.createTextNode(t.name));lg.append(s)});
-   c2.append(lg)}
-  root.append(c2)}
- // longest tasks
- const c3=stCard("Longest tasks","Total time in this period");
- if(stView==="table")c3.append(stTable(["Task","Time","Times"],d.top.map(a=>[{name:a.t.name,color:a.t.color||(d.types.find(t=>t.id===a.t.typeId)||{color:"#888"}).color},sH(a.min),a.n]),d.top.map(a=>[a.t.name,a.min])));
- else d.top.forEach(a=>{const r=mk("div","brow"),nm=mk("div","nm"),dot=mk("i"),v=mk("div","val");
-  const col=a.t.color||(d.types.find(t=>t.id===a.t.typeId)||{color:"#888"}).color;dot.style.background=col;nm.style.width="auto";nm.style.flex="1";nm.append(dot,mk("span",null,a.t.name));
-  v.append(document.createTextNode(sH(a.min)),mk("small",null,a.n+"×"));r.append(nm,v);c3.append(r)});
- root.append(c3)}
+}
 function refreshStats(){if(document.body.classList.contains("stats"))renderStats()}
 function setTab(t){
- const st=t==="stats",fc=t==="focus",mn=t==="menu";document.body.classList.toggle("stats",st);document.body.classList.toggle("focus",fc);document.body.classList.toggle("menu",mn);
- [["tabDay",t==="day"],["tabStats",st],["tabFocus",fc],["tabMenu",mn]].forEach(([id,on])=>{$(id).classList.toggle("on",on);$(id).setAttribute("aria-pressed",String(on))});
+ if($("tpage").classList.contains("open"))closeTask();
+ const st=t==="stats",fc=t==="focus",mn=t==="menu",pt=t==="pomo";document.body.classList.toggle("pmtab",pt);document.body.classList.toggle("stats",st);document.body.classList.toggle("focus",fc);document.body.classList.toggle("menu",mn);
+ [["tabPomo",pt],["tabDay",t==="day"],["tabStats",st],["tabFocus",fc],["tabMenu",mn]].forEach(([id,on])=>{$(id).classList.toggle("on",on);$(id).setAttribute("aria-pressed",String(on))});
  ttHide();if(fc){rmDate=selDate;rmRender()}if(st){stDate=selDate;renderStats()}window.scrollTo(0,0)}
-$("tabDay").onclick=()=>setTab("day");$("tabStats").onclick=()=>setTab("stats");$("tabFocus").onclick=()=>setTab("focus");$("tabMenu").onclick=()=>setTab("menu");
+(()=>{const tb=$("tabs"),fn=()=>document.documentElement.style.setProperty("--tabh",tb.offsetHeight+"px");fn();if(window.ResizeObserver)new ResizeObserver(fn).observe(tb);addEventListener("resize",fn)})();
+$("tabPomo").onclick=()=>setTab("pomo");$("tabDay").onclick=()=>setTab("day");$("tabStats").onclick=()=>setTab("stats");$("tabFocus").onclick=()=>setTab("focus");$("tabMenu").onclick=()=>setTab("menu");
 
 // Cross-device sync hook: filled in by the Google sign-in module below.
 window.W24={hook:null,get:()=>S,
