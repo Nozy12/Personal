@@ -161,6 +161,15 @@ body.pmtab>*:not(.tabs):not(.pmp):not(.ov):not(.toast):not(.tip):not(.stt):not(.
 .pmp .pomo{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;padding:0}
 .pmp .prow1{justify-content:center}.pmp .prow2{gap:20px}
 .pmp .ptime{font-size:64px;line-height:1}
+.pmp [hidden]{display:none!important}
+.tmin{display:flex;gap:10px;align-items:flex-end;justify-content:center}
+.pmp .pomo.idle .prow2{flex-direction:column;gap:20px}
+.pcfg{align-self:center;border:0;background:none;color:var(--mute);font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:10px;cursor:pointer}
+.tmin label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mute)}
+.tmin input{width:78px!important;height:64px!important;text-align:center;font-size:40px!important;font-weight:700;font-family:"Montserrat",Manrope,sans-serif!important;font-variant-numeric:tabular-nums;border:1px solid var(--line)!important;border-radius:16px!important;background:var(--bg)!important;color:var(--ink)!important;padding:0!important;margin:0!important;outline:0;box-shadow:none!important;-moz-appearance:textfield}
+.tmin input::-webkit-outer-spin-button,.tmin input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.tmin input:focus{border-color:var(--accent)!important}
+@media (max-width:350px){.tmin input{width:68px!important;font-size:34px!important}}
 .pmp .pb{width:56px;height:56px}.pmp .pb svg{width:24px!important;height:24px!important}
 .tab{position:relative}
 .tab.run{color:#f97316}.tab.run[data-m=short],.tab.run[data-m=long]{color:#12a150}
@@ -480,7 +489,13 @@ button,input,select,textarea,svg text{font-family:inherit}
 .hgrp .hn{flex:1;min-width:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hgrp .hrt{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}.hgrp .hrt b{color:var(--ink);font-size:14px;font-weight:800}
 .hgrp+.hrow{margin-top:10px}
-.hrow.hsub{margin:5px 0 0}.hrow.hsub .hhd{font-size:12.5px;margin-bottom:3px}.hrow.hsub .hhd i{width:6px;height:6px;opacity:.7}.hrow.hsub .hhd .hn{font-weight:600;color:var(--mute)}.hrow.hsub .hhd .hrt b{font-size:12.5px}
+.hgroup{margin:12px -8px 0;padding:0 8px 9px;border-radius:12px;background:color-mix(in srgb,var(--gc) 8%,transparent)}
+.hgroup>.hrow:first-child{margin-top:0;padding-top:9px}
+.hgrp+.hgroup{margin-top:10px}
+.hrow.hsub .hhd .ar{flex:none;color:var(--mute);opacity:.7;font-size:12px;line-height:1;margin-right:-2px}
+.hrow.hsub .hhd i.ring{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--rc);width:7px;height:7px}
+.hrow.hsub.hdim .hstrip.wide .hc{height:12px;border-radius:4px}.hrow.hsub.hdim .hstrip .hc{height:7px}
+.hrow.hsub{margin:5px 0 0}.hrow.hsub.hdim{opacity:.55}.hrow.hsub .hhd{font-size:12.5px;margin-bottom:3px}.hrow.hsub .hhd i{width:6px;height:6px;opacity:.7}.hrow.hsub .hhd .hn{font-weight:600;color:var(--mute)}.hrow.hsub .hhd .hrt b{font-size:12.5px}
 .hrow.hsub .hstrip .hc{height:8px;border-radius:3px;font-size:9px}.hrow.hsub .hstrip.wide .hc{height:16px;border-radius:5px}
 .sheet .lbl{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--mute)}
 .sheet .sec{gap:0;padding:6px 16px;border-radius:18px}
@@ -631,7 +646,7 @@ body.focus>*:not(.tabs):not(.focp):not(.tpage):not(.ov):not(.toast):not(.tip):no
 .vsw{position:relative;flex:none}
 .mh .mode{display:inline-flex;align-items:center;gap:7px}
 .mode svg{width:12px!important;height:12px!important;filter:none}
-.vmenu{position:absolute;right:0;top:calc(100% + 8px);width:250px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px var(--shadow);padding:6px;z-index:6}
+.vmenu{position:absolute;right:0;top:calc(100% + 8px);width:170px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px var(--shadow);padding:6px;z-index:6}
 .vmenu[hidden]{display:none}
 .vmi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;color:var(--ink);font-family:inherit;padding:10px;border-radius:10px;cursor:pointer}
 .vmi:active{background:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -963,7 +978,7 @@ body.v-lin .vlin{border-left:0;border-right:0;border-radius:0}
  </div>
 </div>
 <header class="mh"><div class="mhl"><div class="mht"><h1 aria-label="My24hour"><span>My</span><span class="l24" aria-hidden="true">24</span></h1><div class="mhd" id="mhDate"></div></div></div><div class="hub"><div class="hl"><div class="digital" id="dig">--:--:--</div><div class="now" id="now"></div></div></div></header>
-<div class="dayhead"><button class="monb" id="monb" aria-haspopup="true" aria-expanded="false" aria-controls="mcal"><span id="mon"></span><span class="car"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><span class="wkc"><button class="today" id="todayBtn">Today</button><div class="vsw"><button class="mode" id="mode" type="button" aria-haspopup="true" aria-expanded="false"><span id="modeL">Watch</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="vmenu" id="vmenu" hidden><button type="button" class="vmi" data-v="watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg><span><b>Watch</b><i>24-hour dial</i></span></button><button type="button" class="vmi" data-v="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M9 10v10M15 10v10M8 3v4M16 3v4"/></svg><span><b>Week</b><i>Google Calendar 7-day view</i></span></button><button type="button" class="vmi" data-v="lin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/><rect x="6" y="6" width="6" height="4" rx="1.5" fill="currentColor"/><rect x="11" y="14" width="7" height="4" rx="1.5" fill="currentColor"/></svg><span><b>Linear</b><i>Daily bar tracker</i></span></button><button type="button" class="vmi" data-v="graph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8 8l3 8M16.2 8l-3 8M8.4 7h7.2"/></svg><span><b>Graph</b><i>Tasks as a network</i></span></button></div></div></span></div>
+<div class="dayhead"><button class="monb" id="monb" aria-haspopup="true" aria-expanded="false" aria-controls="mcal"><span id="mon"></span><span class="car"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><span class="wkc"><button class="today" id="todayBtn">Today</button><div class="vsw"><button class="mode" id="mode" type="button" aria-haspopup="true" aria-expanded="false"><span id="modeL">Watch</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="vmenu" id="vmenu" hidden><button type="button" class="vmi" data-v="watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg><span><b>Watch</b></span></button><button type="button" class="vmi" data-v="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M9 10v10M15 10v10M8 3v4M16 3v4"/></svg><span><b>Week</b></span></button><button type="button" class="vmi" data-v="lin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/><rect x="6" y="6" width="6" height="4" rx="1.5" fill="currentColor"/><rect x="11" y="14" width="7" height="4" rx="1.5" fill="currentColor"/></svg><span><b>Linear</b></span></button><button type="button" class="vmi" data-v="graph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8 8l3 8M16.2 8l-3 8M8.4 7h7.2"/></svg><span><b>Graph</b></span></button></div></div></span></div>
 <div class="mcw" id="mcw"><div class="mcclip"><div class="mcal" id="mcal"></div></div></div>
 <div class="days" id="days"></div>
 <section class="vw" id="vw" aria-label="Day view"><div class="vwd" id="vwd"><svg id="w" viewBox="-220 -220 440 440" role="img" aria-label="24-hour analog watch"></svg></div><div id="vwx"></div></section>
@@ -975,7 +990,7 @@ body.v-lin .vlin{border-left:0;border-right:0;border-radius:0}
 <div class="days rmwk" id="rmWk" role="group" aria-label="Pick a day"></div>
 <div class="mcard rmcard"><div id="rmList"></div><div class="rmr rma"><span class="rmp" aria-hidden="true">+</span><input type="text" class="rmt" id="rmIn" placeholder="New reminder" maxlength="120" aria-label="New reminder"></div></div>
 <div class="mcard ncard"><div class="lhd"><h2>Notes</h2><button class="addp" id="nNew" type="button" aria-label="New note" title="New note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div><div class="nlist" id="nList"></div></div></section>
-<section class="pmp" id="pmp" aria-label="Pomodoro"><h2 class="st-h">Pomodoro</h2><div class="mcard"><div class="pomo" id="pomo" data-m="focus"><div class="prow1"><button class="plab" id="pLab" title="Change mode"></button><button class="pb" id="pRs" aria-label="Reset" title="Reset" hidden>↺</button></div><div class="prow2"><button class="ptime" id="pT" title="Edit timer" aria-label="Edit timer durations">25:00</button><button class="pb" id="pGo" aria-label="Start"></button></div></div></div></section>
+<section class="pmp" id="pmp" aria-label="Pomodoro"><h2 class="st-h">Pomodoro</h2><div class="mcard" id="pmCard"><div class="pomo" id="pomo" data-m="focus"><div class="prow1"><button class="plab" id="pLab" title="Change mode"></button><button class="pb" id="pRs" aria-label="Reset" title="Reset" hidden>↺</button></div><div class="prow2"><div class="tmin" id="pIn"><label><input id="pH" type="number" inputmode="numeric" min="0" max="3" value="0" aria-label="Hours"><span>h</span></label><label><input id="pM" type="number" inputmode="numeric" min="0" max="180" value="25" aria-label="Minutes"><span>min</span></label><label><input id="pS" type="number" inputmode="numeric" min="0" max="59" value="0" aria-label="Seconds"><span>s</span></label></div><button class="ptime" id="pT" title="Edit timer" aria-label="Edit timer durations">25:00</button><button class="pb" id="pGo" aria-label="Start"></button></div></div></div><button type="button" class="pcfg" id="pCfg">Settings</button></section>
 <section class="menup" id="menup" aria-label="Profile"><h2 class="st-h">Profile</h2><div class="mcard"><div class="acct" id="acct"><div class="pf"><span class="pfav" id="pfAv"></span><div class="pft"><b id="pfName"></b><span id="pfMail"></span></div></div><span id="acctMsg"></span><button id="acctBtn">Sign out</button></div><p class="mnote">Sign-in isn’t available here.</p></div><div class="mcard" id="gcCard" hidden><div class="mct">Google Calendar</div><p class="mnote" id="gcMsg" style="display:block"></p><button class="gcb" id="gcBtn" type="button">Connect</button></div></section>
 <div class="stt" id="stt" role="tooltip"></div>
 <div class="selbar" id="selbar" hidden><span id="selN" aria-live="polite"></span><button id="selX" type="button">Cancel</button><button id="selAll" type="button">All</button><button id="selDone" type="button">Done</button><button id="selType" type="button">Type</button><button id="selDel" type="button" class="d">Delete</button><div class="selmenu" id="selmenu" hidden></div></div>
@@ -1797,50 +1812,60 @@ $("monb").onclick=()=>{const open=!mcalOpen();
  mcalSet(open)};
 
 // ===== Pomodoro =====
+function tabRun(){const bt=$("tabPomo");if(!bt)return;bt.classList.toggle("run",pm.run);bt.dataset.m=pm.mode}
 const PDEF={focus:25,short:5,long:15,every:4},PM={focus:25,short:5,long:15},PCFG={every:4},PCK="watch24-pomo-cfg",PN={focus:"Focus",short:"Break",long:"Long break"},PK="watch24-pomo";
-try{const c=JSON.parse(localStorage.getItem(PCK)||"null");if(c){["focus","short","long"].forEach(k=>{if(c[k]>=1&&c[k]<=180)PM[k]=Math.round(c[k])});if(c.every>=2&&c.every<=10)PCFG.every=Math.round(c.every)}}catch(e){}
-let pm={mode:"focus",left:PM.focus*60,end:0,run:false,done:0,day:ymd(new Date())};
+try{const c=JSON.parse(localStorage.getItem(PCK)||"null");if(c){["focus","short","long"].forEach(k=>{if(c[k]>=1/60&&c[k]<=180)PM[k]=c[k]});if(c.every>=2&&c.every<=10)PCFG.every=Math.round(c.every)}}catch(e){}
+const pmSec=m=>Math.round(PM[m]*60);
+let pm={mode:"focus",left:pmSec("focus"),end:0,run:false,done:0,day:ymd(new Date())};
 try{const r=JSON.parse(localStorage.getItem(PK)||"null");if(r&&PM[r.mode])pm=Object.assign(pm,r)}catch(e){}
 if(pm.day!==ymd(new Date())){pm.day=ymd(new Date());pm.done=0}
-if(!pm.run&&!(pm.mode==="focus"&&pm.left<PM.focus*60)){pm.mode="focus";pm.left=PM.focus*60;pm.end=0}
+if(!pm.run&&!(pm.mode==="focus"&&pm.left<pmSec("focus"))){pm.mode="focus";pm.left=pmSec("focus");pm.end=0}
 const pomoSave=()=>{try{localStorage.setItem(PK,JSON.stringify(pm))}catch(e){}};
 const pomoRem=()=>pm.run?Math.max(0,Math.ceil((pm.end-Date.now())/1000)):pm.left;
 const ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
 let pLast="";
 function pomoRender(){
- const r=pomoRem(),t=p(Math.floor(r/60))+":"+p(r%60),box=$("pomo"),full=PM[pm.mode]*60;
+ const r=pomoRem(),t=p(Math.floor(r/60))+":"+p(r%60),box=$("pomo"),full=pmSec(pm.mode);
  if(box.dataset.m!==pm.mode)box.dataset.m=pm.mode;box.classList.toggle("run",pm.run);
  const lab=PN[pm.mode]+(pm.done&&pm.mode==="focus"?" · 🍅"+pm.done:"");
- const sig=t+"|"+lab+"|"+pm.run+"|"+(r!==full);
- if(sig!==pLast){pLast=sig;$("pT").textContent=t;$("pLab").textContent=lab;$("pGo").innerHTML=pm.run?ICON_PAUSE:ICON_PLAY;$("pGo").setAttribute("aria-label",pm.run?"Pause":"Start");$("pGo").title=pm.run?"Pause":"Start";$("pRs").hidden=!(pm.run||r!==full||pm.mode!=="focus");$("pLab").disabled=pm.run;
-  document.title=pm.run?t+" · "+PN[pm.mode]:"My 24-Hour Day";{const bt=$("tabPomo");bt.classList.toggle("run",pm.run);bt.dataset.m=pm.mode}}}
+ const idle=!pm.run&&r===full,sig=t+"|"+lab+"|"+pm.run+"|"+(r!==full)+"|"+full;
+ if(sig!==pLast){pLast=sig;box.classList.toggle("idle",idle);$("pT").hidden=idle;$("pIn").hidden=!idle;if(idle)pFill();$("pT").textContent=t;$("pLab").textContent=lab;$("pGo").innerHTML=pm.run?ICON_PAUSE:ICON_PLAY;$("pGo").setAttribute("aria-label",pm.run?"Pause":"Start");$("pGo").title=pm.run?"Pause":"Start";$("pRs").hidden=!(pm.run||r!==full||pm.mode!=="focus");$("pLab").disabled=pm.run;
+  document.title=pm.run?t+" · "+PN[pm.mode]:"My 24-Hour Day";tabRun()}}
 function pomoAlert(msg){
  const T=$("toast");T.innerHTML="";const s=document.createElement("span");s.textContent="🍅 "+msg;const b=document.createElement("button");b.textContent="OK";b.onclick=()=>T.classList.remove("open");T.append(s,b);T.classList.add("open");
  try{navigator.vibrate&&navigator.vibrate([300,120,300,120,300])}catch(e){}
  try{if("Notification" in window&&Notification.permission==="granted")new Notification("Pomodoro",{body:msg})}catch(e){}
  try{const A=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(d=>{const o=A.createOscillator(),g=A.createGain();o.connect(g);g.connect(A.destination);o.frequency.value=d?988:784;g.gain.value=.15;o.start(A.currentTime+d);o.stop(A.currentTime+d+.18)})}catch(e){}}
-function pomoSet(mode){pm.mode=mode;pm.left=PM[mode]*60;pm.run=false;pm.end=0}
+function pFill(){const d=pmSec(pm.mode);$("pH").value=Math.floor(d/3600);$("pM").value=Math.floor(d%3600/60);$("pS").value=d%60}
+function pCommit(){
+ if(pm.run||pm.left!==pmSec(pm.mode))return;
+ const n=id=>Math.max(0,Math.floor(Number($(id).value))||0),max={focus:180,short:60,long:90}[pm.mode]*60,d=Math.min(max,n("pH")*3600+n("pM")*60+n("pS"));
+ if(d<1){pFill();return}
+ if(d!==pmSec(pm.mode)){PM[pm.mode]=d/60;try{localStorage.setItem(PCK,JSON.stringify({focus:PM.focus,short:PM.short,long:PM.long,every:PCFG.every}))}catch(e){}pm.left=d;pomoSave()}
+ pLast="";pomoRender()}
+function pomoSet(mode){pm.mode=mode;pm.left=pmSec(mode);pm.run=false;pm.end=0}
 function pomoFinish(){
  const was=pm.mode;if(was==="focus"){pm.done++;pomoSet(pm.done%PCFG.every===0?"long":"short")}else pomoSet("focus");
  pomoSave();pomoRender();
- pomoAlert(was==="focus"?"Focus done — take a "+PM[pm.mode]+" min break":"Break over — time to focus")}
+ pomoAlert(was==="focus"?"Focus done — take a "+Math.round(PM[pm.mode]*10)/10+" min break":"Break over — time to focus")}
 $("pGo").onclick=()=>{
+ pCommit();
  if(pm.run){pm.left=pomoRem();pm.run=false;pm.end=0}
- else{if(pm.left<=0)pm.left=PM[pm.mode]*60;pm.end=Date.now()+pm.left*1000;pm.run=true;try{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}
+ else{if(pm.left<=0)pm.left=pmSec(pm.mode);pm.end=Date.now()+pm.left*1000;pm.run=true;try{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}
  pomoSave();pomoRender()};
 $("pRs").onclick=()=>{pomoSet("focus");pomoSave();pomoRender()};
 const pmIn={focus:"pmF",short:"pmS",long:"pmL"};
-function pomoOpenCfg(){Object.keys(pmIn).forEach(k=>$(pmIn[k]).value=PM[k]);$("pmE").value=PCFG.every;$("ovPm").classList.add("open")}
-$("pT").onclick=pomoOpenCfg;
+function pomoOpenCfg(){Object.keys(pmIn).forEach(k=>$(pmIn[k]).value=Math.round(PM[k]*100)/100);$("pmE").value=PCFG.every;$("ovPm").classList.add("open")}
+$("pCfg").onclick=pomoOpenCfg;["pH","pM","pS"].forEach(id=>{$(id).onchange=pCommit;$(id).onfocus=()=>$(id).select();$(id).onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$(id).blur()}}});
 $("pmNo").onclick=()=>$("ovPm").classList.remove("open");
 $("ovPm").onclick=e=>{if(e.target===$("ovPm"))$("ovPm").classList.remove("open")};
 $("pmDef").onclick=()=>{$("pmF").value=PDEF.focus;$("pmS").value=PDEF.short;$("pmL").value=PDEF.long;$("pmE").value=PDEF.every};
 $("pmYes").onclick=()=>{
- const get=(id,lo,hi,cur)=>{const v=Math.round(Number($(id).value));return v>=lo&&v<=hi?v:cur};
- const old=PM[pm.mode]*60,wasFull=!pm.run&&pm.left===old;
- PM.focus=get("pmF",1,180,PM.focus);PM.short=get("pmS",1,60,PM.short);PM.long=get("pmL",1,90,PM.long);PCFG.every=get("pmE",2,10,PCFG.every);
+ const get=(id,lo,hi,cur,fr)=>{const x=Number($(id).value),v=fr?Math.round(x*60)/60:Math.round(x);return v>=lo&&v<=hi?v:cur};
+ const old=pmSec(pm.mode),wasFull=!pm.run&&pm.left===old;
+ PM.focus=get("pmF",1/60,180,PM.focus,1);PM.short=get("pmS",1/60,60,PM.short,1);PM.long=get("pmL",1/60,90,PM.long,1);PCFG.every=get("pmE",2,10,PCFG.every);
  try{localStorage.setItem(PCK,JSON.stringify({focus:PM.focus,short:PM.short,long:PM.long,every:PCFG.every}))}catch(e){}
- if(wasFull){pm.left=PM[pm.mode]*60;pomoSave()}
+ if(wasFull){pm.left=pmSec(pm.mode);pomoSave()}
  $("ovPm").classList.remove("open");pLast="";pomoRender()};
 $("pLab").onclick=()=>{if(pm.run)return;pomoSet(pm.mode==="focus"?"short":pm.mode==="short"?"long":"focus");pomoSave();pomoRender()};
 setInterval(()=>{if(pm.run&&Date.now()>=pm.end)pomoFinish();else pomoRender()},250);
@@ -2216,7 +2241,7 @@ function renderStats(){
   c0.append(bar);
   order.forEach(s=>{const n=d.stat[s],r=mk("div","srow"),g=mk("span","gl2",SG[s]);g.style.background=SC[s];
    r.append(g,mk("span","n",STN[s]),mk("span","c",String(n)),mk("span","p",Math.round(n/tot*100)+"%"));c0.append(r)})}
- root.append(c0);
+ if(stMode==="day")root.append(c0);
  if(stMode==="day"){
   const cnt=a=>a.reduce((r,x)=>{r.n++;if(x.done)r.d++;const k=cnt(x.subs||[]);r.n+=k.n;r.d+=k.d;return r},{n:0,d:0});
   const occ=S.tasks.filter(t=>onDay(t,stDate)).map(t=>{const k=cnt(subsFor(t,stDate));return{t,n:k.n,d:k.d,col:t.color||(S.types.find(x=>x.id===t.typeId)||{color:"#888888"}).color}}).filter(x=>x.n);
@@ -2244,7 +2269,6 @@ function renderStats(){
    const fin=r=>r.c.done+r.c.missed;
    if(stView==="table")c4.append(stTable(["Task","Type","Done","Missed","To come","Rate"],rowsD.flatMap(r=>[[{name:r.t.name,color:r.col},r.ty.name||"Other",r.c.done,r.c.missed,r.c.up+r.c.now,fin(r)?Math.round(r.c.done/fin(r)*100)+"%":"–"]].concat(r.subs.map(q=>[{name:r.t.name+" \u203a "+q.x.text,color:r.col},"",q.c.done,q.c.missed,q.c.up+q.c.now,fin(q)?Math.round(q.c.done/fin(q)*100)+"%":"–"])))));
    else{
-    const lg=mk("div","hleg");[["d","Done"],["m","Missed"],["u","To come"],["n","In progress"]].forEach(([k,n])=>{const s=mk("span"),i=mk("i","hc "+k);s.append(i,document.createTextNode(n));lg.append(s)});c4.append(lg);
     const ax=mk("div","hax");ax.style.gridTemplateColumns="repeat("+days.length+",1fr)";
     days.forEach((ds,i)=>{const dt=parse(ds),s=mk("span",ds===today?"td":"");s.textContent=days.length===7?dt.toLocaleDateString(undefined,{weekday:"narrow"}):((dt.getDate()%5===0||i===0)?dt.getDate():"");ax.append(s)});c4.append(ax);
     let lastTy=null,first=1;
@@ -2260,16 +2284,18 @@ function renderStats(){
       if(s){if(days.length===7)c.textContent=SG2[s];
        ttBind(c,parse(days[i]).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}),[{color:SC2[s],val:STN[s],name:r.t.name}])}
       st.append(c)});
-     w.append(st);c4.append(w);
-     r.subs.forEach(q=>{const w2=mk("div","hrow hsub"),h2=mk("div","hhd"),d2=mk("i");d2.style.background=r.col;
+     w.append(st);
+     const grp=r.subs.length?mk("div","hgroup"):null;if(grp){grp.style.setProperty("--gc",r.col);grp.append(w);c4.append(grp)}else c4.append(w);
+     r.subs.forEach(q=>{const w2=mk("div","hrow hsub"+(q.dp>0?" hdim":"")),h2=mk("div","hhd"),d2=mk("i",q.dp>0?"ring":"");d2.style.background=r.col;d2.style.setProperty("--rc",r.col);
       const rt2=mk("span","hrt");rt2.append(mk("b",null,fin(q)?q.c.done+"/"+fin(q):"–"));
-      h2.append(d2,mk("span","hn",q.x.text),rt2);h2.style.paddingLeft=(q.dp+1)*14+"px";w2.append(h2);
+      h2.append(mk("span","ar","\u21b3"),d2,mk("span","hn",q.x.text),rt2);h2.style.paddingLeft=(q.dp*14)+"px";w2.append(h2);
       const st2=mk("div","hstrip"+(days.length===7?" wide":""));st2.style.gridTemplateColumns="repeat("+days.length+",1fr)";
       q.cells.forEach((v,i)=>{const c=mk("div","hc"+(v?" "+{done:"d",missed:"m",up:"u",now:"n"}[v]:" x"));
        if(v){if(days.length===7)c.textContent=SG2[v];ttBind(c,parse(days[i]).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}),[{color:SC2[v],val:STN[v],name:q.x.text}])}
        st2.append(c)});
-      w2.append(st2);c4.append(w2)})})}
+      w2.append(st2);grp.append(w2)})})}
    root.append(c4)}
+ if(stMode!=="day")root.append(c0)
 }
 function refreshStats(){if(document.body.classList.contains("stats"))renderStats()}
 function setTab(t){
