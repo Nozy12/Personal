@@ -495,6 +495,23 @@ button,input,select,textarea,svg text{font-family:inherit}
 .hrow.hsub .hhd .ar{flex:none;color:var(--mute);opacity:.7;font-size:12px;line-height:1;margin-right:-2px}
 .hrow.hsub .hhd i.ring{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--rc);width:7px;height:7px}
 .hrow.hsub.hdim .hstrip.wide .hc{height:12px;border-radius:4px}.hrow.hsub.hdim .hstrip .hc{height:7px}
+/* stronger parent/child distinction */
+.hgroup{background:color-mix(in srgb,var(--gc) 12%,transparent);box-shadow:inset 4px 0 0 var(--gc)}
+.hrow.hsub .hhd{position:relative}
+.hrow.hsub .hhd::before{content:"";position:absolute;left:var(--dpx,0px);top:-3px;bottom:-3px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--gc) 55%,transparent)}
+.hrow.hsub .hhd .hn{font-weight:700;color:var(--ink);font-size:13px}
+.hrow.hsub.hdim .hhd .hn{font-weight:600;color:var(--mute);font-size:12px}
+.hrow.hsub:not(.hdim) .hstrip .hc{height:9px;border-radius:999px;font-size:0}
+.hrow.hsub:not(.hdim) .hstrip.wide .hc{height:15px;font-size:9px}
+.hrow.hsub.hdim .hstrip{justify-items:center}
+.hrow.hsub.hdim .hstrip .hc,.hrow.hsub.hdim .hstrip.wide .hc{width:min(11px,100%);height:auto;aspect-ratio:1;border-radius:50%;font-size:0;justify-self:center;min-width:0;box-sizing:border-box}
+.hrow.hsub.hdim{opacity:.75}
+.hdrop{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hchev{flex:none;display:inline-flex;align-items:center;gap:3px;border:0;background:color-mix(in srgb,var(--gc,var(--mute)) 16%,transparent);color:var(--mute);font:inherit;font-size:11px;font-weight:800;padding:2px 6px 2px 8px;border-radius:999px;cursor:pointer;line-height:1.3}
+.hchev svg{width:11px!important;height:11px!important;transition:transform .15s}
+.hgroup.closed .hchev svg{transform:rotate(-90deg)}
+.hgroup.closed .hsub{display:none}
+.hgroup.closed{padding-bottom:3px}
 .hrow.hsub{margin:5px 0 0}.hrow.hsub.hdim{opacity:.55}.hrow.hsub .hhd{font-size:12.5px;margin-bottom:3px}.hrow.hsub .hhd i{width:6px;height:6px;opacity:.7}.hrow.hsub .hhd .hn{font-weight:600;color:var(--mute)}.hrow.hsub .hhd .hrt b{font-size:12.5px}
 .hrow.hsub .hstrip .hc{height:8px;border-radius:3px;font-size:9px}.hrow.hsub .hstrip.wide .hc{height:16px;border-radius:5px}
 .sheet .lbl{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--mute)}
@@ -1458,7 +1475,7 @@ function nbTbBuildColor(){const p=nbTb.querySelector(".ncp");p.textContent="";
  p.append(mk("div","nph","Text color"));NBC.forEach(c=>p.append(nbRowBtn("A",c[1]+(c[0]==="default"?" text":""),()=>nbFmt("t",c[0]),"color:"+(c[0]==="default"?"var(--ink)":NBTX(c[0])))));
  p.append(mk("div","nph","Background color"));NBC.forEach(c=>p.append(nbRowBtn("A",c[1]+(c[0]==="default"?" background":" background"),()=>nbFmt("g",c[0]),"background:"+(c[0]==="default"?"var(--bg)":NBBG(c[0])))))}
 function nbTbEl(){if(nbTb)return nbTb;const t=mk("div","nbtb");t.dataset.mode="";t.setAttribute("role","toolbar");t.setAttribute("aria-label","Text formatting");
- ["mousedown","touchstart","pointerdown"].forEach(ev=>t.addEventListener(ev,e=>{if(e.target.closest("button,a"))e.preventDefault()},{passive:false}));
+ ["mousedown","pointerdown"].forEach(ev=>t.addEventListener(ev,e=>{if(e.target.closest("button,a"))e.preventDefault()}));
  const mr=mk("div","nmr"),tn=mk("button","ntn");tn.type="button";tn.setAttribute("aria-label","Turn into");tn.append(mk("span","ntl","Text"),mk("small",null,"▾"));tn.onclick=()=>nbTbMode(t.dataset.mode==="turn"?"":"turn");mr.append(tn,mk("span","nsep"));
  const lk=mk("button");lk.type="button";lk.title="Link";lk.setAttribute("aria-label","Link");lk.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:16px!important;height:16px!important"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>';lk.onclick=()=>nbLinkOpen();mr.append(lk,mk("span","nsep"));
  [["b","B","Bold","font-weight:800"],["i","I","Italic","font-style:italic;font-family:Georgia,serif"],["u","U","Underline","text-decoration:underline"],["x","S","Strikethrough","text-decoration:line-through"],["c","</>","Code","font-family:ui-monospace,Menlo,monospace;font-size:13px"]].forEach(x=>{const bt=mk("button",null,x[1]);bt.type="button";bt.dataset.k=x[0];bt.title=x[2];bt.setAttribute("aria-label",x[2]);bt.style.cssText=x[3];bt.onclick=()=>nbFmt(x[0]);mr.append(bt)});
@@ -2149,7 +2166,7 @@ $("rmToday").onclick=rmGoToday;$("rmPrev").onclick=()=>rmShift(-1);$("rmNext").o
 rmRender();
 
 // ===== Statistics =====
-let stMode="day",stDate=null,stView="chart";
+let stMode="week",stDate=null,stView="chart";const stCol=new Set();
 const sH=m=>{m=Math.round(m);if(m<=0)return "0 h";const h=Math.floor(m/60),r=m%60;return h?h+" h"+(r?" "+p(r)+" min":""):r+" min"};
 const sHc=m=>m<60?Math.round(m)+" min":(Math.round(m/6)/10).toString()+" h";
 const addDays=(ds,n)=>{const d=parse(ds);d.setDate(d.getDate()+n);return ymd(d)};
@@ -2278,17 +2295,21 @@ function renderStats(){
       gh.append(gi,mk("span","hn",r.ty.name||"Other"),gr);c4.append(gh)}
      const w=mk("div","hrow"),hd=mk("div","hhd"),dot=mk("i");dot.style.background=r.col;
      const rt=mk("span","hrt");rt.append(mk("b",null,fin(r)?r.c.done+"/"+fin(r):"–"),document.createTextNode(fin(r)?" done":" none yet"));
-     hd.append(dot,mk("span","hn",r.t.name),rt);w.append(hd);
+     hd.append(dot,mk("span","hn",r.t.name),rt);
+     let chev=null;if(r.subs.length){chev=mk("button","hchev");chev.type="button";chev.append(mk("span",null,String(r.subs.length)));chev.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');hd.append(chev)}
+     w.append(hd);
      const st=mk("div","hstrip"+(days.length===7?" wide":""));st.style.gridTemplateColumns="repeat("+days.length+",1fr)";
      r.cells.forEach((s,i)=>{const c=mk("div","hc"+(s?" "+{done:"d",missed:"m",up:"u",now:"n"}[s]:" x"));
       if(s){if(days.length===7)c.textContent=SG2[s];
        ttBind(c,parse(days[i]).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}),[{color:SC2[s],val:STN[s],name:r.t.name}])}
       st.append(c)});
      w.append(st);
-     const grp=r.subs.length?mk("div","hgroup"):null;if(grp){grp.style.setProperty("--gc",r.col);grp.append(w);c4.append(grp)}else c4.append(w);
+     const grp=r.subs.length?mk("div","hgroup"):null;if(grp){grp.style.setProperty("--gc",r.col);grp.append(w);c4.append(grp);
+      const sync=()=>{const c=stCol.has(r.t.id);grp.classList.toggle("closed",c);chev.setAttribute("aria-expanded",String(!c));chev.setAttribute("aria-label",c?"Show subtasks":"Hide subtasks")};sync();
+      hd.classList.add("hdrop");hd.onclick=()=>{stCol.has(r.t.id)?stCol.delete(r.t.id):stCol.add(r.t.id);sync()}}else c4.append(w);
      r.subs.forEach(q=>{const w2=mk("div","hrow hsub"+(q.dp>0?" hdim":"")),h2=mk("div","hhd"),d2=mk("i",q.dp>0?"ring":"");d2.style.background=r.col;d2.style.setProperty("--rc",r.col);
       const rt2=mk("span","hrt");rt2.append(mk("b",null,fin(q)?q.c.done+"/"+fin(q):"–"));
-      h2.append(mk("span","ar","\u21b3"),d2,mk("span","hn",q.x.text),rt2);h2.style.paddingLeft=(q.dp*14)+"px";w2.append(h2);
+      h2.append(mk("span","ar","\u21b3"),d2,mk("span","hn",q.x.text),rt2);h2.style.paddingLeft=(q.dp*14+10)+"px";h2.style.setProperty("--dpx",(q.dp*14+2)+"px");w2.append(h2);
       const st2=mk("div","hstrip"+(days.length===7?" wide":""));st2.style.gridTemplateColumns="repeat("+days.length+",1fr)";
       q.cells.forEach((v,i)=>{const c=mk("div","hc"+(v?" "+{done:"d",missed:"m",up:"u",now:"n"}[v]:" x"));
        if(v){if(days.length===7)c.textContent=SG2[v];ttBind(c,parse(days[i]).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}),[{color:SC2[v],val:STN[v],name:q.x.text}])}
