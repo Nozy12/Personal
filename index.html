@@ -148,6 +148,12 @@ button,input,select,textarea{font-family:inherit}
 @media (max-width:340px){h1{align-self:flex-start;margin-left:8px;font-size:12px;letter-spacing:.14em}}
 @media (max-width:380px){.tline input[type=time]{font-size:15px;padding-left:8px;padding-right:4px}.sec .row{flex-direction:column}}
 body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+.ubar{position:fixed;right:12px;bottom:calc(var(--tabh,68px) + 10px);z-index:6;display:flex;gap:2px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 22px -8px rgba(0,0,0,.4)}
+.ubar[hidden]{display:none}
+.ubar button{width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.ubar button svg{width:19px!important;height:19px!important}
+.ubar button:active:not(:disabled){background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.ubar button:disabled{opacity:.3;cursor:default}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
 .tab{flex:1;max-width:210px;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;border-radius:14px;padding:7px 0 5px;color:var(--mute);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 .tab.on{color:var(--accent)}
@@ -642,7 +648,7 @@ body.menu>*:not(.tabs):not(.menup):not(.ov):not(.toast):not(.tip):not(.stt):not(
 .menup .acct button{padding:12px 16px;font-size:15px;border-radius:12px;text-align:center;color:var(--bad)}
 .focp{display:none;flex-direction:column;gap:12px;width:100%;max-width:460px}
 body.focus .focp{display:flex}
-body.focus>*:not(.tabs):not(.focp):not(.tpage):not(.ov):not(.toast):not(.tip):not(.stt):not(.nbtb):not(.nbmenu):not(.greet):not(script):not(link){display:none!important}
+body.focus>*:not(.tabs):not(.ubar):not(.focp):not(.tpage):not(.ov):not(.toast):not(.tip):not(.stt):not(.nbtb):not(.nbmenu):not(.greet):not(script):not(link){display:none!important}
 .focp h2.st-h{margin:4px 2px 0;font-size:26px;font-weight:800}
 .focp .mcard{min-width:0;box-sizing:border-box}
 .focp .pomo{align-items:center;gap:14px;width:100%;padding:6px 0 4px}
@@ -1024,6 +1030,7 @@ body.v-lin .vlin{border-left:0;border-right:0;border-radius:0}
 <section class="menup" id="menup" aria-label="Profile"><h2 class="st-h">Profile</h2><div class="mcard"><div class="acct" id="acct"><div class="pf"><span class="pfav" id="pfAv"></span><div class="pft"><b id="pfName"></b><span id="pfMail"></span></div></div><span id="acctMsg"></span><button id="acctBtn">Sign out</button></div><p class="mnote">Sign-in isn’t available here.</p></div><div class="mcard" id="gcCard" hidden><div class="mct">Google Calendar</div><p class="mnote" id="gcMsg" style="display:block"></p><button class="gcb" id="gcBtn" type="button">Connect</button></div><div class="mcard" id="wdCard" hidden><div class="mct">iPhone widget</div><p class="mnote" id="wdMsg" style="display:block">Show today’s tasks on your Home Screen with the free Scriptable app.</p><button class="gcb" id="wdBtn" type="button">Copy widget key</button></div></section>
 <div class="stt" id="stt" role="tooltip"></div>
 <div class="selbar" id="selbar" hidden><span id="selN" aria-live="polite"></span><button id="selX" type="button">Cancel</button><button id="selAll" type="button">All</button><button id="selDone" type="button">Done</button><button id="selType" type="button">Type</button><button id="selDel" type="button" class="d">Delete</button><div class="selmenu" id="selmenu" hidden></div></div>
+<div class="ubar" id="ubar" hidden><button id="uU" type="button" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button><button id="uR" type="button" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button></div>
 <nav class="tabs" id="tabs">
  <button class="tab" id="tabPomo" data-m="focus" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></svg><span>Pomodoro</span></button>
  <button class="tab" id="tabFocus" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="7" r="2"/><path d="M10 7h10"/><circle cx="5" cy="17" r="2"/><path d="M10 17h10"/></svg><span>Reminders</span></button>
@@ -1061,7 +1068,7 @@ body.v-lin .vlin{border-left:0;border-right:0;border-radius:0}
   <div class="sec rws2">
    <div class="g2"><div class="f"><span class="lbl">Date</span><input type="date" id="tdate"></div><div class="f"><span class="lbl">Repeat</span><select id="trep"><option value="once">This day only</option><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekends">Weekends</option><option value="weekly">Every week</option><option value="biweekly">Every 2 weeks</option><option value="monthly">Every month</option><option value="custom">Custom days</option></select></div></div>
    <div class="chips" id="dowrow" style="display:none"></div>
-   <div class="g2"><div class="f"><span class="lbl">Repeat every</span><select id="tev"><option value="0">No</option><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="6">6 hours</option><option value="8">8 hours</option></select></div><div class="f" id="evlf" style="display:none"><span class="lbl">Each lasts</span><select id="tevl"><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option><option value="360">6 hours</option></select></div></div>
+   <div class="g2"><div class="f"><span class="lbl">Repeat every</span><select id="tev"><option value="0">No</option><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="5">5 hours</option><option value="6">6 hours</option><option value="7">7 hours</option><option value="8">8 hours</option></select></div><div class="f" id="evlf" style="display:none"><span class="lbl">Each lasts</span><select id="tevl"><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option><option value="360">6 hours</option></select></div></div>
    <span class="dur" id="evh"></span>
    <div class="g2 g1"><div class="f"><span class="lbl">Reminder</span><select id="rem"><option value="-1">No reminder</option><option value="0">At start time</option><option value="5">5 minutes before</option><option value="10">10 minutes before</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option></select></div></div>
   </div>
@@ -1110,7 +1117,21 @@ function notesNorm(r){if(!Array.isArray(r.reminders))r.reminders=[];if(!Array.is
 notesNorm(S);
 const OLD={"#e4572e":COLORS[0],"#2e86de":COLORS[5],"#2fb36b":COLORS[3],"#f2a900":COLORS[1],"#8e5bd6":COLORS[6],"#e0568f":COLORS[7],"#18a5a7":COLORS[4]};
 S.types.forEach(t=>{if(OLD[t.color])t.color=OLD[t.color]});S.tasks.forEach(t=>{if(t.color&&OLD[t.color])t.color=OLD[t.color]});
-function persist(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}queuePush();refreshStats()}
+// ---- undo / redo for everything in S (tasks, subtasks, notes/pages, reminders) ----
+const UH={st:[],i:-1,t:0,busy:0};
+const uSnap=()=>JSON.stringify({types:S.types,tasks:S.tasks,notes:S.notes||[],reminders:S.reminders||[]});
+function uUi(){const b=document.getElementById("ubar");if(!b)return;const u=UH.i>0,r=UH.i<UH.st.length-1;b.hidden=!(u||r);document.getElementById("uU").disabled=!u;document.getElementById("uR").disabled=!r}
+function uRec(){if(UH.busy)return;const s=uSnap();if(UH.i>=0&&s===UH.st[UH.i])return;const n=Date.now();
+ if(UH.i>0&&UH.i===UH.st.length-1&&n-UH.t<700)UH.st[UH.i]=s;
+ else{UH.st.length=UH.i+1;UH.st.push(s);if(UH.st.length>100)UH.st.shift();UH.i=UH.st.length-1}
+ UH.t=n;uUi()}
+function uReset(){UH.st=[uSnap()];UH.i=0;UH.t=0;uUi()}
+function uGo(d){const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();persist();UH.t=0;
+ const j=UH.i+d;if(j<0||j>=UH.st.length)return;UH.i=j;const r=JSON.parse(UH.st[j]);
+ UH.busy=1;try{S.types=r.types;S.tasks=r.tasks;S.notes=r.notes;S.reminders=r.reminders;nbH=null;persist()}finally{UH.busy=0}
+ try{render();drawDays();refreshStats();notesRender();rmRender();if($("tpage").classList.contains("open"))tpDraw(false)}catch(e){try{closeTask()}catch(_){}}
+ uUi()}
+function persist(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}queuePush();refreshStats();uRec()}
 const p=n=>String(n).padStart(2,"0"),toMin=s=>{const[a,b]=s.split(":").map(Number);return a*60+b},fmt=m=>p(Math.floor(m/60))+":"+p(m%60);
 const span=t=>(t.end-t.start+1440)%1440,inTask=(t,m)=>slotsOf(t).some(sl=>(m-sl.s+1440)%1440<sl.l);
 const slotsOf=t=>{const sp=span(t),ev=Math.round((+t.ev||0)*60),one=[{s:t.start,e:t.end,o:0,l:sp,k:""}];if(!(ev>0)||sp<=0)return one;const a=[];
@@ -2202,6 +2223,12 @@ function rmRender(){
  i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add()}};i.onblur=()=>{if(i.value.trim())add()}})();
 $("rmToday").onclick=rmGoToday;$("rmPrev").onclick=()=>rmShift(-1);$("rmNext").onclick=()=>rmShift(1);$("rmLab").onclick=rmGoToday;
 rmRender();
+uReset();
+$("uU").onclick=()=>uGo(-1);$("uR").onclick=()=>uGo(1);
+["mousedown","pointerdown"].forEach(ev=>$("ubar").addEventListener(ev,e=>{if(e.target.closest("button"))e.preventDefault()}));
+document.addEventListener("keydown",e=>{if(!(e.metaKey||e.ctrlKey)||e.altKey)return;const k=e.key.toLowerCase();if(k!=="z"&&k!=="y")return;
+ const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+ e.preventDefault();uGo(k==="y"||e.shiftKey?1:-1)});
 
 // ===== Statistics =====
 let stMode="week",stDate=null,stView="chart";const stCol=new Set();
@@ -2368,7 +2395,7 @@ $("tabPomo").onclick=()=>setTab("pomo");$("tabDay").onclick=()=>setTab("day");$(
 // Cross-device sync hook: filled in by the Google sign-in module below.
 window.W24={hook:null,get:()=>S,
  apply(d){try{const r=JSON.parse(d.json);if(!r||!Array.isArray(r.types)||!Array.isArray(r.tasks))return;
-  if(!Array.isArray(r.notes))r.notes=S.notes||[];if(!Array.isArray(r.reminders))r.reminders=S.reminders||[];notesNorm(r);S=r;S.ts=d.ts;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();drawDays();refreshStats();notesRender();rmRender()}catch(e){}}};
+  if(!Array.isArray(r.notes))r.notes=S.notes||[];if(!Array.isArray(r.reminders))r.reminders=S.reminders||[];notesNorm(r);S=r;S.ts=d.ts;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}uReset();render();drawDays();refreshStats();notesRender();rmRender()}catch(e){}}};
 function queuePush(){if(window.W24&&W24.hook)W24.hook()}
 (function(){const g=$("greet"),hr=new Date().getHours();
  $("gHi").textContent=hr<5?"Good night":hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
