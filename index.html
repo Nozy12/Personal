@@ -646,6 +646,69 @@ body.menu>*:not(.tabs):not(.menup):not(.ov):not(.toast):not(.tip):not(.stt):not(
 .pft span{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .menup .acct>span{text-align:left;padding-top:12px;border-top:1px solid var(--line)}
 .menup .acct button{padding:12px 16px;font-size:15px;border-radius:12px;text-align:center;color:var(--bad)}
+.mealp{display:none;flex-direction:column;gap:12px;width:100%;max-width:460px}
+body.meals .mealp{display:flex}
+body.meals>*:not(.tabs):not(.ubar):not(.mealp):not(.mlpk):not(.tpage):not(.ov):not(.toast):not(.tip):not(.stt):not(.nbtb):not(.nbmenu):not(.greet):not(script):not(link){display:none!important}
+.mealp h2.st-h{margin:4px 2px 0;font-size:26px;font-weight:800}
+.mealp .st-hd{display:flex;align-items:baseline;gap:8px;margin:4px 2px 0}.mealp .st-hd h2.st-h{margin:0}
+.mealp .mcard{min-width:0;box-sizing:border-box}
+.mlh{display:flex;align-items:center;gap:8px;padding:10px 0 4px}
+.mlh b{font-size:16px;font-weight:800}
+.mlh i{font-style:normal;color:var(--mute);font-size:13px;font-weight:600}
+.mealp .rmr .rtl{flex:1}
+#mlList{display:flex;flex-direction:column;gap:12px}
+.mlday .mlh{padding:12px 0 6px}.mlday .mlh b{font-size:17px}.mlday.td .mlh b{color:var(--accent)}
+.mls{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;padding:2px 0 4px;border-top:1px solid var(--line)}
+.mll{font-size:12px;font-weight:700;color:var(--mute);padding-top:13px}
+.mlc{min-width:0}.mlc .rmr:last-child{border-bottom:0}
+.mlopen{border:0;background:none;color:inherit;font:inherit;font-size:17px;font-weight:800;padding:0;cursor:pointer;text-align:left}
+.mlday.td .mlopen{color:var(--accent)}
+.mlslot .mlh{padding:12px 0 2px}.mlslot .mlh b{font-size:17px}
+.mlseg{align-self:stretch}.mlseg button{flex:1}
+.mlbk{flex:none;border:0;background:transparent;color:var(--mute);padding:4px 6px;border-radius:7px;cursor:pointer;display:inline-flex;opacity:.75}
+.mlbk svg{width:18px!important;height:18px!important}
+.mlbk:active{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.mlib .mlh{padding:12px 0 6px}
+.mlib .mlbtns{display:flex;gap:8px;margin-left:auto}
+.mlib .mlbtns button,.mlpk .mlgo{border:0;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font:inherit;font-size:13px;font-weight:700;padding:7px 12px;cursor:pointer}
+.mlib .mlbtns button.pri,.mlpk .mlgo.pri{background:var(--accent);color:#fff}
+.mlib .mls2{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.mlib .mls2 input.mln{flex:1;min-width:0;font-size:16px;padding:6px 8px!important;border-radius:9px;background:transparent!important;border:1px solid transparent!important}
+.mlib .mls2 input.mln:focus{border-color:var(--line)!important;background:var(--bg)!important}
+.mlsel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mlib .mlsel select{width:100%;min-width:0;font-size:13px;padding:6px 8px!important;padding-right:26px!important;border-radius:9px}
+.mlr3{flex-wrap:wrap}.mlr3 input.mln{flex:1 1 0!important}.mlr3 .mlsel{flex:1 0 100%;padding:0 0 4px;box-sizing:border-box;min-width:0}
+.mlfl{display:block;font-size:12px;font-weight:700;color:var(--mute);padding:8px 0 2px}
+.mlib>.mlsel{padding:0 0 4px}
+.mlib .mls2 select{flex:none;width:104px;font-size:13px;padding:6px 8px!important;padding-right:26px!important;border-radius:9px}
+.mlsr,.mlpk .mlrow input{box-sizing:border-box;width:100%;font:inherit;font-size:16px;color:var(--ink)!important;background:var(--bg)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:10px 12px!important;outline:0;min-height:0!important;height:auto!important}
+.mlsr{margin:2px 0 6px}
+.mlib .mlh b{white-space:nowrap}
+.mlib .mls2 input.mln{color:var(--ink)!important}
+.mlib .mls2 select,.mlpk select{background-color:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.mlib .mls2 .rmx{flex:none;border:0!important;background:transparent!important;color:var(--mute);font-size:20px;line-height:1;padding:3px 7px;border-radius:7px;cursor:pointer;opacity:.6;width:auto;height:auto}
+.mlib .mls2 .rmx.arm{opacity:1;color:#dc2626;font-size:13px;font-weight:700;background:color-mix(in srgb,#dc2626 12%,transparent)!important}
+body:has(.mlpk) .ubar{display:none}
+.mlib textarea{width:100%;box-sizing:border-box;min-height:120px;font:inherit;font-size:15px;border-radius:12px;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.mlib .mlhint{font-size:12px;color:var(--mute);margin:4px 0 8px}
+.mlpk .sheet{gap:12px}.mlpk .mlpl{display:flex;flex-direction:column;overflow-y:auto;min-height:0;max-height:50vh}
+.mlpk .mlpi{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;padding:12px 2px;cursor:pointer}
+.mlpk .mlpi small{color:var(--mute);font-size:12px;flex:none}
+.mlpk .mlrow{display:flex;gap:10px;align-items:center}.mlpk .mlrow label{flex:1;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute);font-weight:600}
+.mlpk .mlchips,.mlq{display:flex;flex-wrap:wrap;gap:8px}
+.mltf{padding:4px 0 8px;overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none}.mltf::-webkit-scrollbar{display:none}
+.mltf button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.mltf button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mlib .mlts{flex:none;width:112px;font-size:13px;padding:6px 8px!important;padding-right:26px!important;border-radius:9px}
+.mlq{padding:6px 0 4px}.mlq button{border:1px dashed var(--line);background:none;color:var(--accent);font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer}
+.mlib .mlmv{flex:none;border:0;background:transparent;color:var(--mute);font-size:17px;line-height:1;width:28px;height:30px;padding:0;border-radius:7px;cursor:pointer}
+.mlib .mlmv:disabled,.mlib .mls2 .rmx:disabled{opacity:.2;cursor:default}
+.mlpk .mlchips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer}
+.mlpk .mlchips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mlpk .mlnote{font-size:13px;color:var(--mute);margin:0}
+.mealp .rmr.dn .rmx{text-decoration:none}
+.rtl,.nbc,.rts{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.mlc .rma{gap:8px}
 .focp{display:none;flex-direction:column;gap:12px;width:100%;max-width:460px}
 body.focus .focp{display:flex}
 body.focus>*:not(.tabs):not(.ubar):not(.focp):not(.tpage):not(.ov):not(.toast):not(.tip):not(.stt):not(.nbtb):not(.nbmenu):not(.greet):not(script):not(link){display:none!important}
@@ -1026,6 +1089,10 @@ body.v-lin .vlin{border-left:0;border-right:0;border-radius:0}
 <div class="days rmwk" id="rmWk" role="group" aria-label="Pick a day"></div>
 <div class="mcard rmcard"><div id="rmList"></div><div class="rmr rma"><span class="rmp" aria-hidden="true">+</span><input type="text" class="rmt" id="rmIn" placeholder="New reminder" maxlength="120" aria-label="New reminder"></div></div>
 <div class="mcard ncard"><div class="lhd"><h2>Notes</h2><button class="addp" id="nNew" type="button" aria-label="New note" title="New note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div><div class="nlist" id="nList"></div></div></section>
+<section class="mealp" id="mealp" aria-label="Meals"><div class="st-hd"><h2 class="st-h">Meals</h2><span class="rmcount" id="mlCount" aria-live="polite">0</span></div>
+<div class="seg mlseg" id="mlSeg" role="tablist" aria-label="Meals view"><button type="button" role="tab" id="mlvD" aria-selected="false">Day</button><button type="button" role="tab" id="mlvW" class="on" aria-selected="true">Week</button><button type="button" role="tab" id="mlvL" aria-selected="false">Library</button></div>
+<div class="st-nav rmnav" id="mlNav"><button type="button" id="mlPrev" aria-label="Previous week">‹</button><button type="button" class="lab" id="mlLab" title="Go to today"></button><button type="button" class="today rmtd" id="mlToday">Today</button><button type="button" id="mlNext" aria-label="Next week">›</button></div>
+<div id="mlList"></div></section>
 <section class="pmp" id="pmp" aria-label="Pomodoro"><h2 class="st-h">Pomodoro</h2><div class="mcard" id="pmCard"><div class="pomo" id="pomo" data-m="focus"><div class="prow1"><button class="plab" id="pLab" title="Change mode"></button><button class="pb" id="pRs" aria-label="Reset" title="Reset" hidden>↺</button></div><div class="prow2"><div class="tmin" id="pIn"><label><input id="pH" type="number" inputmode="numeric" min="0" max="3" value="0" aria-label="Hours"><span>h</span></label><label><input id="pM" type="number" inputmode="numeric" min="0" max="180" value="25" aria-label="Minutes"><span>min</span></label><label><input id="pS" type="number" inputmode="numeric" min="0" max="59" value="0" aria-label="Seconds"><span>s</span></label></div><button class="ptime" id="pT" title="Edit timer" aria-label="Edit timer durations">25:00</button><button class="pb" id="pGo" aria-label="Start"></button></div></div></div><button type="button" class="pcfg" id="pCfg">Settings</button></section>
 <section class="menup" id="menup" aria-label="Profile"><h2 class="st-h">Profile</h2><div class="mcard"><div class="acct" id="acct"><div class="pf"><span class="pfav" id="pfAv"></span><div class="pft"><b id="pfName"></b><span id="pfMail"></span></div></div><span id="acctMsg"></span><button id="acctBtn">Sign out</button></div><p class="mnote">Sign-in isn’t available here.</p></div><div class="mcard" id="gcCard" hidden><div class="mct">Google Calendar</div><p class="mnote" id="gcMsg" style="display:block"></p><button class="gcb" id="gcBtn" type="button">Connect</button></div><div class="mcard" id="wdCard" hidden><div class="mct">iPhone widget</div><p class="mnote" id="wdMsg" style="display:block">Show today’s tasks on your Home Screen with the free Scriptable app.</p><button class="gcb" id="wdBtn" type="button">Copy widget key</button></div></section>
 <div class="stt" id="stt" role="tooltip"></div>
@@ -1035,6 +1102,7 @@ body.v-lin .vlin{border-left:0;border-right:0;border-radius:0}
  <button class="tab" id="tabPomo" data-m="focus" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></svg><span>Pomodoro</span></button>
  <button class="tab" id="tabFocus" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="7" r="2"/><path d="M10 7h10"/><circle cx="5" cy="17" r="2"/><path d="M10 17h10"/></svg><span>Reminders</span></button>
  <button class="tab on" id="tabDay" aria-pressed="true"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Day</span></button>
+ <button class="tab" id="tabMeals" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7M4 3v4.5a3 3 0 006 0V3M7 10v11"/><path d="M18 21V3c-2.6 1.6-4 4.6-4 8h4"/></svg><span>Meals</span></button>
  <button class="tab" id="tabStats" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>Statistics</span></button>
  <button class="tab" id="tabMenu" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profile</span></button>
 </nav>
@@ -1113,13 +1181,13 @@ let S={types:[{id:"t1",name:"Work",color:COLORS[5]},{id:"t2",name:"Study",color:
 try{const v=localStorage.getItem(KEY);if(v)S=JSON.parse(v);else{
  const old=JSON.parse(localStorage.getItem("watch24-tasks")||"[]");
  if(old.length){S.types.push({id:"t0",name:"General",color:"#6b7280"});S.tasks=old.map(o=>({id:o.id,name:o.name,typeId:"t0",start:o.start,end:o.end}))}}}catch(e){}
-function notesNorm(r){if(!Array.isArray(r.reminders))r.reminders=[];if(!Array.isArray(r.notes))r.notes=[];r.notes=r.notes.map(n=>n&&n.blocks?n:{id:n.id,name:(n.text||"").split("\n")[0].slice(0,60),blocks:[{id:"b"+n.id,type:"p",text:n.text||""}],ts:n.ts||Date.now()}).filter(Boolean)}
+function notesNorm(r){if(!Array.isArray(r.reminders))r.reminders=[];if(!r.meals||typeof r.meals!=="object"||Array.isArray(r.meals))r.meals={};if(!Array.isArray(r.mlib))r.mlib=[];if(!Array.isArray(r.notes))r.notes=[];r.notes=r.notes.map(n=>n&&n.blocks?n:{id:n.id,name:(n.text||"").split("\n")[0].slice(0,60),blocks:[{id:"b"+n.id,type:"p",text:n.text||""}],ts:n.ts||Date.now()}).filter(Boolean)}
 notesNorm(S);
 const OLD={"#e4572e":COLORS[0],"#2e86de":COLORS[5],"#2fb36b":COLORS[3],"#f2a900":COLORS[1],"#8e5bd6":COLORS[6],"#e0568f":COLORS[7],"#18a5a7":COLORS[4]};
 S.types.forEach(t=>{if(OLD[t.color])t.color=OLD[t.color]});S.tasks.forEach(t=>{if(t.color&&OLD[t.color])t.color=OLD[t.color]});
 // ---- undo / redo for everything in S (tasks, subtasks, notes/pages, reminders) ----
 const UH={st:[],i:-1,t:0,busy:0};
-const uSnap=()=>JSON.stringify({types:S.types,tasks:S.tasks,notes:S.notes||[],reminders:S.reminders||[]});
+const uSnap=()=>JSON.stringify({types:S.types,tasks:S.tasks,notes:S.notes||[],reminders:S.reminders||[],meals:S.meals||{},mlib:S.mlib||[],mslots:S.mslots||null,mtypes:S.mtypes||null});
 function uUi(){const b=document.getElementById("ubar");if(!b)return;const u=UH.i>0,r=UH.i<UH.st.length-1;b.hidden=!(u||r);document.getElementById("uU").disabled=!u;document.getElementById("uR").disabled=!r}
 function uRec(){if(UH.busy)return;const s=uSnap();if(UH.i>=0&&s===UH.st[UH.i])return;const n=Date.now();
  if(UH.i>0&&UH.i===UH.st.length-1&&n-UH.t<700)UH.st[UH.i]=s;
@@ -1128,8 +1196,8 @@ function uRec(){if(UH.busy)return;const s=uSnap();if(UH.i>=0&&s===UH.st[UH.i])re
 function uReset(){UH.st=[uSnap()];UH.i=0;UH.t=0;uUi()}
 function uGo(d){const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();persist();UH.t=0;
  const j=UH.i+d;if(j<0||j>=UH.st.length)return;UH.i=j;const r=JSON.parse(UH.st[j]);
- UH.busy=1;try{S.types=r.types;S.tasks=r.tasks;S.notes=r.notes;S.reminders=r.reminders;nbH=null;persist()}finally{UH.busy=0}
- try{render();drawDays();refreshStats();notesRender();rmRender();if($("tpage").classList.contains("open"))tpDraw(false)}catch(e){try{closeTask()}catch(_){}}
+ UH.busy=1;try{S.types=r.types;S.tasks=r.tasks;S.notes=r.notes;S.reminders=r.reminders;S.meals=r.meals||{};S.mlib=r.mlib||[];if(r.mslots)S.mslots=r.mslots;else delete S.mslots;if(r.mtypes)S.mtypes=r.mtypes;else delete S.mtypes;nbH=null;persist()}finally{UH.busy=0}
+ try{render();drawDays();refreshStats();notesRender();rmRender();mlRender();if($("tpage").classList.contains("open"))tpDraw(false)}catch(e){try{closeTask()}catch(_){}}
  uUi()}
 function persist(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}queuePush();refreshStats();uRec()}
 const p=n=>String(n).padStart(2,"0"),toMin=s=>{const[a,b]=s.split(":").map(Number);return a*60+b},fmt=m=>p(Math.floor(m/60))+":"+p(m%60);
@@ -1539,6 +1607,9 @@ function nbTbEl(){if(nbTb)return nbTb;const t=mk("div","nbtb");t.dataset.mode=""
  [["b","B","Bold","font-weight:800"],["i","I","Italic","font-style:italic;font-family:Georgia,serif"],["u","U","Underline","text-decoration:underline"],["x","S","Strikethrough","text-decoration:line-through"],["c","</>","Code","font-family:ui-monospace,Menlo,monospace;font-size:13px"]].forEach(x=>{const bt=mk("button",null,x[1]);bt.type="button";bt.dataset.k=x[0];bt.title=x[2];bt.setAttribute("aria-label",x[2]);bt.style.cssText=x[3];bt.onclick=()=>nbFmt(x[0]);mr.append(bt)});
  mr.append(mk("span","nsep"));
  const cb=mk("button","ncb");cb.type="button";cb.title="Color";cb.setAttribute("aria-label","Color");cb.append(mk("span","nca","A"),mk("small",null,"▾"));cb.querySelector(".nca").style.cssText="font-weight:800;border-bottom:3px solid var(--nt-red);line-height:1.1";cb.querySelector("small").style.cssText="font-size:10px;opacity:.6";cb.onclick=()=>nbTbMode(t.dataset.mode==="color"?"":"color");mr.append(cb);
+ {mr.append(mk("span","nsep"));const run=cut=>{const tx=getSelection().toString();if(!tx)return;const fin=()=>{if(cut)document.execCommand("delete")},fb=()=>{try{document.execCommand("copy")}catch(e){}fin()};
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(fin,fb);else fb()};
+  [["Copy",'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 017.5 4H15"/>',0],["Cut",'<circle cx="6" cy="18" r="2.5"/><circle cx="6" cy="6" r="2.5"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',1]].forEach(([n,d,c])=>{const bt=mk("button");bt.type="button";bt.title=n;bt.setAttribute("aria-label",n);bt.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px!important;height:16px!important">'+d+'</svg>';bt.onclick=()=>run(c);mr.append(bt)})}
  const tp=mk("div","npn ntp"),cp=mk("div","npn ncp"),lp=mk("div","npn nlp"),vp=mk("div","npn nvp");
  {const r=mk("div","lr"),inp=document.createElement("input");inp.type="url";inp.placeholder="Paste link…";inp.setAttribute("aria-label","Link address");inp.autocapitalize="off";inp.autocomplete="off";inp.enterKeyHint="done";
   inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();nbLinkSet(inp.value)}else if(e.key==="Escape"){e.preventDefault();const L=nbLk;nbLk=null;nbTbClose();if(L){L.el.focus();nbSetSel(L.el,L.s,L.e)}}});
@@ -2223,6 +2294,155 @@ function rmRender(){
  i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add()}};i.onblur=()=>{if(i.value.trim())add()}})();
 $("rmToday").onclick=rmGoToday;$("rmPrev").onclick=()=>rmShift(-1);$("rmNext").onclick=()=>rmShift(1);$("rmLab").onclick=rmGoToday;
 rmRender();
+// ===== Meals (weekly) =====
+let mlWk=0,mlFoc=null,mlView="week",mlQ="",mlTF="all",mlCF="all",mlDs=ymd(new Date());
+const ML_DEF=[["b","Breakfast"],["l","Lunch"],["d","Dinner"],["s","Snacks"]];
+const mlSlots=()=>Array.isArray(S.mslots)&&S.mslots.length?S.mslots:ML_DEF;
+const mlTy=()=>[["","Any"]].concat(mlSlots());
+const ML_CDEF=[["meat","Meat"],["fish","Fish"],["veg","Vegetarian"],["vegan","Vegan"],["soup","Soup"],["salad","Salad"],["pasta","Pasta"],["sweet","Dessert"]];
+const mlCats=()=>Array.isArray(S.mtypes)&&S.mtypes.length?S.mtypes:ML_CDEF;
+const mlCatName=id=>{const z=mlCats().find(q=>q[0]===id);return z?z[1]:""};
+const mlItems=(ds,k)=>((S.meals||{})[ds]||{})[k]||[];
+function mlShift(n){if(mlView==="day"){const d=parse(mlDs);d.setDate(d.getDate()+n);mlDs=ymd(d);mlWk=weekIdx(mlDs)}else mlWk+=n;mlRender();window.scrollTo(0,0)}
+function mlGoToday(){mlWk=0;mlDs=ymd(new Date());mlRender();window.scrollTo(0,0)}
+function mlTidy(ds){const M=S.meals,d=M&&M[ds];if(d&&Object.keys(d).every(k=>!(d[k]||[]).length))delete M[ds]}
+function mlRow(x,arr,ds){
+ const r=mk("div","rmr"+(x.done?" dn":"")),c=mk("button","rmc");c.type="button";c.setAttribute("role","checkbox");c.setAttribute("aria-checked",String(!!x.done));c.setAttribute("aria-label","Eaten");
+ const t=rtLine(x,{label:"Meal",max:120,save:()=>persist()}),dl=mk("button","rmx","\u00d7");dl.type="button";dl.setAttribute("aria-label","Delete");
+ c.onclick=()=>{x.done=!x.done;persist();mlRender()};
+ let aT;const un=()=>{clearTimeout(aT);dl.dataset.arm="";dl.textContent="\u00d7";dl.classList.remove("arm")};
+ dl.onclick=()=>{if(!dl.dataset.arm){dl.dataset.arm="1";dl.textContent="Delete?";dl.classList.add("arm");clearTimeout(aT);aT=setTimeout(un,3000);return}clearTimeout(aT);const i=arr.indexOf(x);if(i>=0)arr.splice(i,1);mlTidy(ds);persist();mlRender()};
+ dl.onblur=()=>setTimeout(un,150);
+ r.append(c,t,dl);return r}
+function mlRender(){
+ const lib=mlView==="lib";[["mlvD","day"],["mlvW","week"],["mlvL","lib"]].forEach(([id,v])=>{$(id).classList.toggle("on",mlView===v);$(id).setAttribute("aria-selected",String(mlView===v))});$("mlNav").style.display=lib?"none":"";
+ if(lib){mlRenderLib();return}
+ if(mlView==="day"){mlRenderDay();return}
+ mlRenderWeek()}
+function mlRenderDay(){
+ const el=$("mlList");if(!el)return;const td=ymd(new Date()),ds=mlDs,foc=mlFoc;mlFoc=null;
+ $("mlLab").textContent=rmLabel(ds)+" \u00b7 "+parse(ds).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});$("mlToday").style.display=ds===td?"none":"";
+ el.textContent="";let total=0;
+ {const wk=mk("div","days rmwk"),pg=mk("div","wk7"),base=weekBase(),wi=weekIdx(ds);
+  for(let n=0;n<7;n++){const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+7*wi+n),q=ymd(d),c=mlSlots().reduce((a,[k])=>a+mlItems(q,k).length,0);
+   const bt=mk("button","dp"+(q===ds?" on":"")+(q===td?" td":"")+(c?" has":""));bt.type="button";bt.setAttribute("aria-label",d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})+(c?", "+c+" planned":""));bt.setAttribute("aria-pressed",String(q===ds));
+   bt.append(mk("small",null,d.toLocaleDateString(undefined,{weekday:"short"})),mk("b",null,String(d.getDate())));bt.onclick=()=>{mlDs=q;mlWk=weekIdx(q);mlRender()};pg.append(bt)}
+  wk.append(pg);el.append(wk)}
+ mlSlots().forEach(([k,name])=>{const arr=mlItems(ds,k),card=mk("div","mcard rmcard mlslot"),h=mk("div","mlh");total+=arr.length;h.append(mk("b",null,name));
+  if(arr.length)h.append(mk("i",null,arr.filter(z=>z.done).length+"/"+arr.length));
+  if(arr.length>1){const ad=arr.every(z=>z.done),sb=mk("button","sall",ad?"Deselect all":"Select all");sb.type="button";sb.setAttribute("aria-label",(ad?"Deselect all ":"Select all ")+name.toLowerCase());sb.onclick=()=>{arr.forEach(z=>{z.done=!ad});persist();mlRender()};h.append(sb)}
+  card.append(h);const col=mk("div","mlc");mlCol(ds,k,name,col);card.append(col);el.append(card)});
+ $("mlCount").textContent=total;
+ if(foc){const q=[...el.querySelectorAll("[data-madd]")].find(x=>x.dataset.madd===foc);if(q)q.focus()}}
+function mlCol(ds,k,name,col){
+   const arr=mlItems(ds,k);
+   arr.forEach(x=>col.append(mlRow(x,arr,ds)));
+   const ar=mk("div","rmr rma"),pl=mk("span","rmp","+"),i=mk("input","rmt"),key=ds+"|"+k;i.type="text";i.placeholder="Add";i.maxLength=120;i.dataset.madd=key;i.setAttribute("aria-label","Add "+name.toLowerCase()+" for "+dayLabel(ds));
+   const add=()=>{const v=i.value.trim();if(!v)return false;const m=S.meals||(S.meals={}),dd=m[ds]||(m[ds]={});(dd[k]=dd[k]||[]).push({id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),text:v,done:false});i.value="";persist();return true};
+   i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(add()){mlFoc=key;mlRender()}}};i.onblur=()=>{if(i.value.trim()&&add())mlRender()};
+   const bk=mk("button","mlbk");bk.type="button";bk.title="Pick from library";bk.setAttribute("aria-label","Pick "+name.toLowerCase()+" from library");bk.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 006.5 18H20v3H6.5"/></svg>';bk.onclick=()=>mlPick(ds,k,name);
+   ar.append(pl,i,bk);col.append(ar)}
+function mlRenderWeek(){
+ const el=$("mlList");if(!el)return;const td=ymd(new Date()),base=weekBase(),foc=mlFoc;mlFoc=null;
+ $("mlLab").textContent=mlWk===0?"This week":weekLabel(mlWk);$("mlToday").style.display=mlWk===0?"none":"";
+ el.textContent="";let total=0;
+ for(let n=0;n<7;n++){
+  const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+7*mlWk+n),ds=ymd(d),card=mk("div","mcard rmcard mlday"+(ds===td?" td":"")),h=mk("div","mlh");
+  const ob=mk("button","mlopen",d.toLocaleDateString(undefined,{weekday:"long"}));ob.type="button";ob.setAttribute("aria-label","Open "+dayLabel(ds)+" as a daily plan");ob.onclick=()=>{mlDs=ds;mlView="day";mlRender();window.scrollTo(0,0)};h.append(ob,mk("i",null,d.toLocaleDateString(undefined,{day:"numeric",month:"short"})));
+  const all=[];mlSlots().forEach(([k])=>all.push(...mlItems(ds,k)));total+=all.length;
+  if(all.length>1){const ad=all.every(z=>z.done),sb=mk("button","sall",ad?"Deselect all":"Select all");sb.type="button";sb.setAttribute("aria-label",(ad?"Deselect all meals on ":"Select all meals on ")+dayLabel(ds));sb.onclick=()=>{all.forEach(z=>{z.done=!ad});persist();mlRender()};h.append(sb)}
+  card.append(h);
+  mlSlots().forEach(([k,name])=>{
+   const row=mk("div","mls"),col=mk("div","mlc");mlCol(ds,k,name,col);row.append(mk("span","mll",name),col);card.append(row)});
+  el.append(card)}
+ $("mlCount").textContent=total;
+ if(foc){const q=[...el.querySelectorAll("[data-madd]")].find(x=>x.dataset.madd===foc);if(q)q.focus()}}
+const mlId=()=>"l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function mlSheet(cls){const ov=mk("div","ov open mlpk "+cls),sh=mk("div","sheet");ov.append(sh);document.body.append(ov);
+ const close=()=>{ov.remove();document.removeEventListener("keydown",esc,true)},esc=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};
+ ov.addEventListener("mousedown",e=>{if(e.target===ov)close()});document.addEventListener("keydown",esc,true);return{sh,close}}
+function mlPick(ds,k,name){
+ const lib=S.mlib||[],{sh,close}=mlSheet("");sh.append(mk("h3",null,"Add "+name.toLowerCase()),mk("p","mlnote",dayLabel(ds)));
+ if(!lib.length){sh.append(mk("p","mlnote","Your library is empty. Add your meals in the Library view first."));const g=mk("button","mlgo pri","Open library");g.type="button";g.onclick=()=>{close();mlView="lib";mlRender()};sh.append(g);return}
+ const q=mk("input","mlsr");q.type="search";q.placeholder="Search meals or types";q.setAttribute("aria-label","Search meals");const lst=mk("div","mlpl");sh.append(q,lst);
+ const draw=()=>{lst.textContent="";const t=q.value.trim().toLowerCase(),a=lib.filter(x=>!t||x.name.toLowerCase().includes(t)||mlCatName(x.c).toLowerCase().includes(t)).sort((x,y)=>(y.t===k)-(x.t===k)||(!y.t)-(!x.t));
+  if(!a.length)lst.append(mk("p","mlnote","No meals match."));
+  a.forEach(x=>{const b=mk("button","mlpi");b.type="button";b.append(mk("span",null,x.name));const tg=[x.c?mlCatName(x.c):"",x.t&&(mlTy().find(z=>z[0]===x.t)||[])[1]].filter(Boolean).join(" \u00b7 ");if(tg)b.append(mk("small",null,tg));
+   b.onclick=()=>{const m=S.meals||(S.meals={}),d=m[ds]||(m[ds]={});(d[k]=d[k]||[]).push({id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),text:x.name,done:false});persist();close();mlRender()};lst.append(b)})};
+ q.oninput=draw;draw()}
+function mlFillSheet(){
+ const lib=S.mlib||[],{sh,close}=mlSheet("");sh.append(mk("h3",null,"Fill plan from library"));
+ if(!lib.length){sh.append(mk("p","mlnote","Your library is empty. Add your meals first."));return}
+ const typed=mlTy().slice(1).filter(([k])=>lib.some(x=>x.t===k)).map(z=>z[0]),on=new Set(typed.length?typed:["d"]);
+ const row=mk("div","mlrow"),l1=mk("label",null,"Start date"),sd=mk("input");sd.type="date";sd.value=ymd(new Date());l1.append(sd);
+ const l2=mk("label",null,"Days"),nd=mk("input");nd.type="number";nd.inputMode="numeric";nd.min="1";nd.max="366";nd.value=String(Math.min(366,Math.max(7,lib.length)));l2.append(nd);row.append(l1,l2);
+ const ch=mk("div","mlchips"),note=mk("p","mlnote");
+ const pool=k=>lib.filter(x=>x.t===k||!x.t);
+ const upd=()=>{ch.textContent="";mlSlots().forEach(([k,n])=>{const b=mk("button",on.has(k)?"on":"",n);b.type="button";b.setAttribute("aria-pressed",String(on.has(k)));b.onclick=()=>{on.has(k)?on.delete(k):on.add(k);upd()};ch.append(b)});
+  const ks=[...on].filter(k=>pool(k).length);note.textContent=ks.length?"Meals are used in order and repeat. Meals typed for a slot are used there, and \u201cAny\u201d meals can go in any slot. Days that already have a meal in that slot are skipped.":on.size?"No meals in the library fit the chosen slots.":"Pick at least one meal slot."};
+ const go=mk("button","mlgo pri","Fill plan");go.type="button";go.onclick=()=>{const days=Math.max(1,Math.min(366,+nd.value||0)),st=sd.value;if(!/^\d{4}-\d{2}-\d{2}$/.test(st))return;const m=S.meals||(S.meals={});let n=0;
+  [...on].forEach(k=>{const pl=pool(k);if(!pl.length)return;let ix=0;const d0=parse(st);for(let i=0;i<days;i++){const d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i),ds=ymd(d);if(mlItems(ds,k).length)continue;const dd=m[ds]||(m[ds]={});(dd[k]=dd[k]||[]).push({id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),text:pl[ix%pl.length].name,done:false});ix++;n++}});
+  persist();close();mlView="week";mlWk=weekIdx(st);mlRender();window.scrollTo(0,0)};
+ sh.append(row,mk("span","lbl","Meal slots"),ch,note,go);upd()}
+function mlAddMany(txt,def,defc){const lib=S.mlib||(S.mlib=[]),have=new Set(lib.map(x=>x.name.toLowerCase()));let n=0;
+ txt.split(/\r?\n/).forEach(line=>{let t=line.replace(/^\s*(?:[-*\u2022]|\d+[.)])\s*/,"").trim();if(!t)return;let ty=def||"",cy=defc||"";const m=t.match(/^([^:\-]{2,24}?)\s*[:\-]\s*(.+)$/);if(m){const w=m[1].trim().toLowerCase().replace(/s$/,""),sl=mlSlots().find(z=>z[1].toLowerCase().replace(/s$/,"")===w);if(sl){ty=sl[0];t=m[2].trim()}else{const ct=mlCats().find(z=>z[1].toLowerCase().replace(/s$/,"")===w);if(ct){cy=ct[0];t=m[2].trim()}}}t=t.slice(0,120);if(!t||have.has(t.toLowerCase()))return;have.add(t.toLowerCase());lib.push({id:mlId(),name:t,t:ty,c:cy});n++});
+ if(n)persist();return n}
+const ML_QUICK=["Second breakfast","Brunch","Afternoon snack","Supper","Pre-workout","Post-workout"];
+const ML_CQUICK=["Chicken","Rice","Eggs","Fast food","Leftovers","Healthy"];
+function mlListEdit(key,def,fn){if(!Array.isArray(S[key])||!S[key].length)S[key]=def.map(x=>x.slice());fn(S[key]);persist();mlRender()}
+function mlEditCard(o){
+ const card=mk("div","mcard rmcard mlib mltm"),h=mk("div","mlh");h.append(mk("b",null,o.title));card.append(h);
+ const sl=o.list();
+ sl.forEach(([k,name],ix)=>{const r=mk("div","mls2"),n=mk("input","mln"),up=mk("button","mlmv","\u2191"),dn=mk("button","mlmv","\u2193"),dl=mk("button","rmx","\u00d7");
+  n.type="text";n.value=name;n.maxLength=30;n.setAttribute("aria-label",o.one+" name");
+  n.onchange=()=>{const v=n.value.trim();if(!v){n.value=name;return}mlListEdit(o.key,o.def,a=>{const z=a.find(q=>q[0]===k);if(z)z[1]=v})};n.onkeydown=e=>{if(e.key==="Enter")n.blur()};
+  up.type=dn.type=dl.type="button";up.setAttribute("aria-label","Move up");dn.setAttribute("aria-label","Move down");up.disabled=ix===0;dn.disabled=ix===sl.length-1;
+  up.onclick=()=>mlListEdit(o.key,o.def,a=>{const i=a.findIndex(q=>q[0]===k);if(i>0)a.splice(i-1,0,a.splice(i,1)[0])});dn.onclick=()=>mlListEdit(o.key,o.def,a=>{const i=a.findIndex(q=>q[0]===k);if(i>=0&&i<a.length-1)a.splice(i+1,0,a.splice(i,1)[0])});
+  dl.setAttribute("aria-label","Delete");dl.disabled=sl.length<2;let aT;const un=()=>{clearTimeout(aT);dl.dataset.arm="";dl.textContent="\u00d7";dl.classList.remove("arm")};
+  dl.onclick=()=>{if(!dl.dataset.arm){dl.dataset.arm="1";dl.textContent="Delete?";dl.classList.add("arm");clearTimeout(aT);aT=setTimeout(un,3000);return}clearTimeout(aT);
+   mlListEdit(o.key,o.def,a=>{const i=a.findIndex(q=>q[0]===k);if(i>=0)a.splice(i,1);o.del(k)})};dl.onblur=()=>setTimeout(un,150);
+  r.append(n,up,dn,dl);card.append(r)});
+ const ar=mk("div","rmr rma"),pl=mk("span","rmp","+"),i=mk("input","rmt");i.type="text";i.placeholder="Add a "+o.one;i.maxLength=30;i.setAttribute("aria-label","Add a "+o.one);
+ const add=v=>{v=(v||"").trim();if(!v||o.list().some(z=>z[1].toLowerCase()===v.toLowerCase()))return false;mlListEdit(o.key,o.def,a=>a.push(["x"+Date.now().toString(36)+Math.random().toString(36).slice(2,4),v]));return true};
+ i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add(i.value)}};i.onblur=()=>{if(i.value.trim())add(i.value)};ar.append(pl,i);card.append(ar);
+ const qs=o.quick.filter(n=>!sl.some(z=>z[1].toLowerCase()===n.toLowerCase()));
+ if(qs.length){const ch=mk("div","mlchips mlq");qs.forEach(n=>{const b=mk("button",null,"+ "+n);b.type="button";b.onclick=()=>add(n);ch.append(b)});card.append(ch)}
+ return card}
+const mlTimesCard=()=>mlEditCard({title:"Meal times",one:"meal time",key:"mslots",def:ML_DEF,list:mlSlots,quick:ML_QUICK,del:k=>{Object.keys(S.meals||{}).forEach(ds=>{delete S.meals[ds][k];mlTidy(ds)});(S.mlib||[]).forEach(x=>{if(x.t===k)x.t=""})}});
+const mlTypesCard=()=>mlEditCard({title:"Meal types",one:"meal type",key:"mtypes",def:ML_CDEF,list:mlCats,quick:ML_CQUICK,del:k=>{(S.mlib||[]).forEach(x=>{if(x.c===k)x.c=""});if(mlCF===k)mlCF="all"}});
+function mlSel(list,none,val,label){const sl=document.createElement("select");sl.setAttribute("aria-label",label);[["",none]].concat(list).forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;sl.append(o)});sl.value=val||"";if(sl.value!==(val||""))sl.value="";return sl}
+function mlRenderLib(){
+ const el=$("mlList");if(!el)return;const lib=S.mlib||(S.mlib=[]);el.textContent="";$("mlCount").textContent=lib.length;el.append(mlTimesCard(),mlTypesCard());
+ const card=mk("div","mcard rmcard mlib"),h=mk("div","mlh");h.append(mk("b",null,"Meal library"));
+ const bt=mk("div","mlbtns"),many=mk("button",null,"Add many"),fill=mk("button","pri","Fill plan");many.type=fill.type="button";fill.onclick=()=>mlFillSheet();bt.append(many,fill);h.append(bt);card.append(h);
+ const dT=()=>mlTF==="all"||mlTF==="none"?"":mlTF,dC=()=>mlCF==="all"||mlCF==="none"?"":mlCF;
+ const box=mk("div","mlmany");box.hidden=true;const ta=document.createElement("textarea");ta.placeholder="One meal per line. New meals get the selected meal time and type. Or write one first, e.g. Dinner: Pasta";ta.setAttribute("aria-label","Paste meals, one per line");
+ const ok=mk("button","mlgo pri","Add to library");ok.type="button";ok.style.marginTop="8px";ok.onclick=()=>{mlAddMany(ta.value,dT(),dC());ta.value="";box.hidden=true;mlQ="";mlRender()};
+ box.append(ta,ok);many.onclick=()=>{box.hidden=!box.hidden;if(!box.hidden)ta.focus()};card.append(box);
+ const ar=mk("div","rmr rma"),pl=mk("span","rmp","+"),i=mk("input","rmt");i.type="text";i.placeholder="Add a meal";i.maxLength=120;i.setAttribute("aria-label","Add a meal to the library");ar.append(pl,i);card.append(ar);
+ const sw=mk("div","mlsel"),ts=mlSel(mlSlots(),"Any time",dT(),"Meal time for new meals"),cs=mlSel(mlCats(),"No type",dC(),"Meal type for new meals");sw.append(ts,cs);card.append(sw);
+ const add=()=>{const v=i.value.trim();if(!v)return false;if(!mlAddMany(v,ts.value,cs.value))return false;i.value="";return true};
+ i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(add()){mlFoc="lib";mlRender()}}};i.onblur=()=>setTimeout(()=>{if(i.value.trim()&&!card.contains(document.activeElement)&&add())mlRender()},0);
+ const chips=(items,cur,set,cnt,noneLabel,allLabel)=>{const ch=mk("div","mlchips mltf");[["all",allLabel]].concat(items,[["none",noneLabel]]).forEach(([k,n])=>{const c=cnt(k);if(k==="none"&&!c&&cur!==k)return;const b=mk("button",cur===k?"on":"",n+" \u00b7 "+c);b.type="button";b.setAttribute("aria-pressed",String(cur===k));b.onclick=()=>{set(k);mlRender()};ch.append(b)});return ch};
+ card.append(mk("span","mlfl","Meal time"),chips(mlSlots(),mlTF,k=>{mlTF=k},k=>k==="all"?lib.length:k==="none"?lib.filter(x=>!x.t).length:lib.filter(x=>x.t===k).length,"Any time","All"),
+  mk("span","mlfl","Meal type"),chips(mlCats(),mlCF,k=>{mlCF=k},k=>k==="all"?lib.length:k==="none"?lib.filter(x=>!x.c).length:lib.filter(x=>x.c===k).length,"No type","All"));
+ let q=null;if(lib.length>8){q=mk("input","mlsr");q.type="search";q.placeholder="Search meals";q.value=mlQ;q.setAttribute("aria-label","Search meals");card.append(q)}
+ const lst=mk("div","mllist");card.append(lst);
+ const draw=()=>{lst.textContent="";const t=mlQ.trim().toLowerCase(),a=lib.filter(x=>(!t||x.name.toLowerCase().includes(t))&&(mlTF==="all"||(mlTF==="none"?!x.t:x.t===mlTF))&&(mlCF==="all"||(mlCF==="none"?!x.c:x.c===mlCF)));
+  if(!lib.length)lst.append(mk("p","mlhint","Add the meals you cook often, then pick them in the Day or Week view or fill a whole plan at once."));
+  else if(!a.length)lst.append(mk("p","mlhint","No meals match."));
+  a.forEach(x=>{const r=mk("div","mls2 mlr3"),n=mk("input","mln"),dl=mk("button","rmx","\u00d7"),sw=mk("div","mlsel"),a1=mlSel(mlSlots(),"Any time",x.t,"Meal time"),a2=mlSel(mlCats(),"No type",x.c,"Meal type");n.type="text";n.value=x.name;n.maxLength=120;n.setAttribute("aria-label","Meal name");
+   n.onchange=()=>{const v=n.value.trim();if(!v){n.value=x.name;return}x.name=v;persist()};n.onkeydown=e=>{if(e.key==="Enter")n.blur()};
+   a1.onchange=()=>{x.t=a1.value;persist()};a2.onchange=()=>{x.c=a2.value;persist()};sw.append(a1,a2);
+   dl.type="button";dl.setAttribute("aria-label","Delete");let aT;const un=()=>{clearTimeout(aT);dl.dataset.arm="";dl.textContent="\u00d7";dl.classList.remove("arm")};
+   dl.onclick=()=>{if(!dl.dataset.arm){dl.dataset.arm="1";dl.textContent="Delete?";dl.classList.add("arm");clearTimeout(aT);aT=setTimeout(un,3000);return}clearTimeout(aT);const ix=lib.indexOf(x);if(ix>=0)lib.splice(ix,1);persist();mlRender()};dl.onblur=()=>setTimeout(un,150);
+   r.append(n,dl,sw);lst.append(r)})};
+ if(q)q.oninput=()=>{mlQ=q.value;draw()};
+ draw();el.append(card);
+ if(mlFoc==="lib"){mlFoc=null;i.focus()}}
+$("mlvD").onclick=()=>{mlView="day";mlDs=weekIdx(mlDs)===mlWk?mlDs:ymd(new Date(weekBase().getFullYear(),weekBase().getMonth(),weekBase().getDate()+7*mlWk));mlRender();window.scrollTo(0,0)};$("mlvW").onclick=()=>{mlView="week";mlWk=weekIdx(mlDs);mlRender();window.scrollTo(0,0)};$("mlvL").onclick=()=>{mlView="lib";mlRender();window.scrollTo(0,0)};
+$("mlToday").onclick=mlGoToday;$("mlPrev").onclick=()=>mlShift(-1);$("mlNext").onclick=()=>mlShift(1);$("mlLab").onclick=mlGoToday;
+mlRender();
 uReset();
 $("uU").onclick=()=>uGo(-1);$("uR").onclick=()=>uGo(1);
 ["mousedown","pointerdown"].forEach(ev=>$("ubar").addEventListener(ev,e=>{if(e.target.closest("button"))e.preventDefault()}));
@@ -2386,16 +2606,16 @@ function renderStats(){
 function refreshStats(){if(document.body.classList.contains("stats"))renderStats()}
 function setTab(t){
  if($("tpage").classList.contains("open"))closeTask();
- const st=t==="stats",fc=t==="focus",mn=t==="menu",pt=t==="pomo";document.body.classList.toggle("pmtab",pt);document.body.classList.toggle("stats",st);document.body.classList.toggle("focus",fc);document.body.classList.toggle("menu",mn);
- [["tabPomo",pt],["tabDay",t==="day"],["tabStats",st],["tabFocus",fc],["tabMenu",mn]].forEach(([id,on])=>{$(id).classList.toggle("on",on);$(id).setAttribute("aria-pressed",String(on))});
- ttHide();if(fc){rmDate=selDate;rmRender()}if(st){stDate=selDate;renderStats()}window.scrollTo(0,0)}
+ const st=t==="stats",fc=t==="focus",mn=t==="menu",pt=t==="pomo",ml=t==="meals";document.body.classList.toggle("meals",ml);document.body.classList.toggle("pmtab",pt);document.body.classList.toggle("stats",st);document.body.classList.toggle("focus",fc);document.body.classList.toggle("menu",mn);
+ [["tabPomo",pt],["tabDay",t==="day"],["tabStats",st],["tabFocus",fc],["tabMeals",ml],["tabMenu",mn]].forEach(([id,on])=>{$(id).classList.toggle("on",on);$(id).setAttribute("aria-pressed",String(on))});
+ ttHide();if(fc){rmDate=selDate;rmRender()}if(ml){mlWk=weekIdx(selDate);mlDs=selDate;mlRender()}if(st){stDate=selDate;renderStats()}window.scrollTo(0,0)}
 (()=>{const tb=$("tabs"),fn=()=>document.documentElement.style.setProperty("--tabh",tb.offsetHeight+"px");fn();if(window.ResizeObserver)new ResizeObserver(fn).observe(tb);addEventListener("resize",fn)})();
-$("tabPomo").onclick=()=>setTab("pomo");$("tabDay").onclick=()=>setTab("day");$("tabStats").onclick=()=>setTab("stats");$("tabFocus").onclick=()=>setTab("focus");$("tabMenu").onclick=()=>setTab("menu");
+$("tabPomo").onclick=()=>setTab("pomo");$("tabDay").onclick=()=>setTab("day");$("tabStats").onclick=()=>setTab("stats");$("tabFocus").onclick=()=>setTab("focus");$("tabMeals").onclick=()=>setTab("meals");$("tabMenu").onclick=()=>setTab("menu");
 
 // Cross-device sync hook: filled in by the Google sign-in module below.
 window.W24={hook:null,get:()=>S,
  apply(d){try{const r=JSON.parse(d.json);if(!r||!Array.isArray(r.types)||!Array.isArray(r.tasks))return;
-  if(!Array.isArray(r.notes))r.notes=S.notes||[];if(!Array.isArray(r.reminders))r.reminders=S.reminders||[];notesNorm(r);S=r;S.ts=d.ts;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}uReset();render();drawDays();refreshStats();notesRender();rmRender()}catch(e){}}};
+  if(!Array.isArray(r.notes))r.notes=S.notes||[];if(!Array.isArray(r.reminders))r.reminders=S.reminders||[];if(!r.meals)r.meals=S.meals||{};if(!r.mlib)r.mlib=S.mlib||[];if(r.mslots===undefined&&S.mslots)r.mslots=S.mslots;if(r.mtypes===undefined&&S.mtypes)r.mtypes=S.mtypes;notesNorm(r);S=r;S.ts=d.ts;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}uReset();render();drawDays();refreshStats();notesRender();rmRender();mlRender()}catch(e){}}};
 function queuePush(){if(window.W24&&W24.hook)W24.hook()}
 (function(){const g=$("greet"),hr=new Date().getHours();
  $("gHi").textContent=hr<5?"Good night":hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
@@ -2427,7 +2647,7 @@ if(cfg.apiKey&&cfg.projectId){
  function push(){
   if(!ref)return;clearTimeout(timer);
   timer=setTimeout(()=>{const S=W24.get();
-   setDoc(ref,{json:JSON.stringify({types:S.types,tasks:S.tasks,notes:S.notes||[],reminders:S.reminders||[]}),ts:S.ts||Date.now()}).then(ok).catch(()=>say("Sync failed — saved on this device only"))},700)}
+   setDoc(ref,{json:JSON.stringify({types:S.types,tasks:S.tasks,notes:S.notes||[],reminders:S.reminders||[],meals:S.meals||{},mlib:S.mlib||[],mslots:S.mslots||null,mtypes:S.mtypes||null}),ts:S.ts||Date.now()}).then(ok).catch(()=>say("Sync failed — saved on this device only"))},700)}
  function listen(){
   heard=false;clearTimeout(wd);
   wd=setTimeout(()=>{if(!heard)say("Can’t reach the sync server. Check your connection, VPN or content blocker.")},25000);
