@@ -661,6 +661,11 @@ body.meals>*:not(.tabs):not(.ubar):not(.mealp):not(.mlpk):not(.tpage):not(.ov):n
 .mls{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;padding:2px 0 4px;border-top:1px solid var(--line)}
 .mll{font-size:12px;font-weight:700;color:var(--mute);padding-top:13px}
 .mlc{min-width:0}.mlc .rmr:last-child{border-bottom:0}
+.mlchev{flex:none;border:0;background:none;color:var(--mute);width:22px;height:26px;padding:0;margin-left:-6px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:6px}
+.mlchev svg{transition:transform .15s}.mlchev.on svg{transform:rotate(90deg)}
+.mlcnt{font-style:normal;margin-left:auto;font-size:12px;font-weight:600;color:var(--mute)}
+.mlsub{margin-left:22px}.mlsb{font-size:19px!important;color:var(--accent)!important}
+.mltf2{padding-top:0}
 .mlopen{border:0;background:none;color:inherit;font:inherit;font-size:17px;font-weight:800;padding:0;cursor:pointer;text-align:left}
 .mlday.td .mlopen{color:var(--accent)}
 .mlslot .mlh{padding:12px 0 2px}.mlslot .mlh b{font-size:17px}
@@ -683,6 +688,33 @@ body.meals>*:not(.tabs):not(.ubar):not(.mealp):not(.mlpk):not(.tpage):not(.ov):n
 .mlib .mls2 select{flex:none;width:104px;font-size:13px;padding:6px 8px!important;padding-right:26px!important;border-radius:9px}
 .mlsr,.mlpk .mlrow input{box-sizing:border-box;width:100%;font:inherit;font-size:16px;color:var(--ink)!important;background:var(--bg)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:10px 12px!important;outline:0;min-height:0!important;height:auto!important}
 .mlsr{margin:2px 0 6px}
+.mlnew{display:flex;flex-direction:column;gap:8px;padding:2px 0 6px}
+.mlnr{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px 6px 4px 4px}
+.mlplus{flex:none;width:34px;height:34px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.mlnr input.rmt{flex:1;min-width:0;border:0!important;background:transparent!important;font-size:16px;outline:0;padding:8px 4px!important;color:var(--ink)!important}
+.mltags{display:flex;flex-wrap:wrap;gap:6px}
+.mlpill{border:0;font:inherit;font-size:12px;font-weight:600;line-height:1;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.mlpill.c{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
+.mlpill.emp{background:none;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
+.mlfb{display:flex;gap:8px;padding:2px 0 8px}
+.mlflt{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:8px 11px;border-radius:12px;cursor:pointer}
+.mlflt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mlflt svg{flex:none;opacity:.55}
+.mlflt.on{background:color-mix(in srgb,var(--accent) 12%,var(--bg));border-color:var(--accent);color:var(--accent)}
+.mlib .mlm{display:flex;flex-direction:column;gap:7px;padding:10px 0 11px;border-top:1px solid var(--line)}
+.mlib .mlmt{display:flex;align-items:center;gap:6px}
+.mlib .mlm input.mln{flex:1;min-width:0;font-size:16px;font-weight:600;padding:2px 6px!important;margin-left:-6px;border-radius:8px;background:transparent!important;border:1px solid transparent!important;color:var(--ink)!important}
+.mlib .mlm input.mln:focus{border-color:var(--line)!important;background:var(--bg)!important}
+.mlib .mlm .rmx{flex:none;border:0!important;background:transparent!important;color:var(--mute);font-size:20px;line-height:1;padding:3px 7px;border-radius:7px;cursor:pointer;opacity:.6;width:auto;height:auto}
+.mlib .mlm .rmx.arm{opacity:1;color:#dc2626;font-size:13px;font-weight:700;background:color-mix(in srgb,#dc2626 12%,transparent)!important}
+.mlib .mlm .mltags{padding-right:2px}
+.mlmg{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:2px 0;cursor:pointer}
+.mlmgt{display:flex;flex-direction:column;gap:2px;min-width:0}.mlmgt b{font-size:16px}
+.mlmgt em{font-style:normal;font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mlmg svg{flex:none;color:var(--mute);transition:transform .15s}.mlmg.on svg{transform:rotate(90deg)}
+.mltm .mlmg.on{padding-bottom:6px}
+.mlmg svg{width:12px!important;height:12px!important}.mlflt svg{width:9px!important;height:9px!important}
+.mlib .mlbtns{flex:none}.mlib .mlbtns button{white-space:nowrap}
+.mlpk .mlpi.on{color:var(--accent);font-weight:700}.mlpk .mlpis{padding-left:22px}
 .mlib .mlh b{white-space:nowrap}
 .mlib .mls2 input.mln{color:var(--ink)!important}
 .mlib .mls2 select,.mlpk select{background-color:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
@@ -2295,13 +2327,16 @@ function rmRender(){
 $("rmToday").onclick=rmGoToday;$("rmPrev").onclick=()=>rmShift(-1);$("rmNext").onclick=()=>rmShift(1);$("rmLab").onclick=rmGoToday;
 rmRender();
 // ===== Meals (weekly) =====
-let mlWk=0,mlFoc=null,mlView="week",mlQ="",mlTF="all",mlCF="all",mlDs=ymd(new Date());
+let mlMg=new Set(),mlClosed=new Set(),mlWk=0,mlFoc=null,mlView="week",mlQ="",mlTF="all",mlCF="all",mlDs=ymd(new Date());
 const ML_DEF=[["b","Breakfast"],["l","Lunch"],["d","Dinner"],["s","Snacks"]];
 const mlSlots=()=>Array.isArray(S.mslots)&&S.mslots.length?S.mslots:ML_DEF;
 const mlTy=()=>[["","Any"]].concat(mlSlots());
 const ML_CDEF=[["meat","Meat"],["fish","Fish"],["veg","Vegetarian"],["vegan","Vegan"],["soup","Soup"],["salad","Salad"],["pasta","Pasta"],["sweet","Dessert"]];
 const mlCats=()=>Array.isArray(S.mtypes)&&S.mtypes.length?S.mtypes:ML_CDEF;
-const mlCatName=id=>{const z=mlCats().find(q=>q[0]===id);return z?z[1]:""};
+const mlCatPar=id=>{const z=mlCats().find(q=>q[0]===id);return z&&z[2]||""};
+const mlCatName=id=>{const z=mlCats().find(q=>q[0]===id);if(!z)return"";const pz=z[2]&&mlCats().find(q=>q[0]===z[2]);return pz?pz[1]+" \u203a "+z[1]:z[1]};
+const mlCatOpts=()=>{const a=mlCats(),o=[];a.filter(z=>!z[2]).forEach(z=>{o.push([z[0],z[1]]);a.filter(c=>c[2]===z[0]).forEach(c=>o.push([c[0],z[1]+" \u203a "+c[1]]))});return o};
+const mlCMatch=(x,f)=>f==="all"||(f==="none"?!x.c:x.c===f||mlCatPar(x.c)===f);
 const mlItems=(ds,k)=>((S.meals||{})[ds]||{})[k]||[];
 function mlShift(n){if(mlView==="day"){const d=parse(mlDs);d.setDate(d.getDate()+n);mlDs=ymd(d);mlWk=weekIdx(mlDs)}else mlWk+=n;mlRender();window.scrollTo(0,0)}
 function mlGoToday(){mlWk=0;mlDs=ymd(new Date());mlRender();window.scrollTo(0,0)}
@@ -2348,11 +2383,12 @@ function mlRenderWeek(){
  el.textContent="";let total=0;
  for(let n=0;n<7;n++){
   const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+7*mlWk+n),ds=ymd(d),card=mk("div","mcard rmcard mlday"+(ds===td?" td":"")),h=mk("div","mlh");
+  const shut=mlClosed.has(ds),tg=mk("button","mlchev"+(shut?"":" on"));tg.type="button";tg.setAttribute("aria-expanded",String(!shut));tg.setAttribute("aria-label",(shut?"Show ":"Hide ")+dayLabel(ds));tg.innerHTML='<svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M4 2l5 4-5 4z"/></svg>';tg.onclick=()=>{shut?mlClosed.delete(ds):mlClosed.add(ds);mlRender()};h.append(tg);
   const ob=mk("button","mlopen",d.toLocaleDateString(undefined,{weekday:"long"}));ob.type="button";ob.setAttribute("aria-label","Open "+dayLabel(ds)+" as a daily plan");ob.onclick=()=>{mlDs=ds;mlView="day";mlRender();window.scrollTo(0,0)};h.append(ob,mk("i",null,d.toLocaleDateString(undefined,{day:"numeric",month:"short"})));
-  const all=[];mlSlots().forEach(([k])=>all.push(...mlItems(ds,k)));total+=all.length;
-  if(all.length>1){const ad=all.every(z=>z.done),sb=mk("button","sall",ad?"Deselect all":"Select all");sb.type="button";sb.setAttribute("aria-label",(ad?"Deselect all meals on ":"Select all meals on ")+dayLabel(ds));sb.onclick=()=>{all.forEach(z=>{z.done=!ad});persist();mlRender()};h.append(sb)}
+  const all=[];mlSlots().forEach(([k])=>all.push(...mlItems(ds,k)));total+=all.length;if(shut&&all.length)h.append(mk("em","mlcnt",all.length+" planned"));
+  if(all.length>1&&!shut){const ad=all.every(z=>z.done),sb=mk("button","sall",ad?"Deselect all":"Select all");sb.type="button";sb.setAttribute("aria-label",(ad?"Deselect all meals on ":"Select all meals on ")+dayLabel(ds));sb.onclick=()=>{all.forEach(z=>{z.done=!ad});persist();mlRender()};h.append(sb)}
   card.append(h);
-  mlSlots().forEach(([k,name])=>{
+  if(!shut)mlSlots().forEach(([k,name])=>{
    const row=mk("div","mls"),col=mk("div","mlc");mlCol(ds,k,name,col);row.append(mk("span","mll",name),col);card.append(row)});
   el.append(card)}
  $("mlCount").textContent=total;
@@ -2387,59 +2423,80 @@ function mlFillSheet(){
 function mlAddMany(txt,def,defc){const lib=S.mlib||(S.mlib=[]),have=new Set(lib.map(x=>x.name.toLowerCase()));let n=0;
  txt.split(/\r?\n/).forEach(line=>{let t=line.replace(/^\s*(?:[-*\u2022]|\d+[.)])\s*/,"").trim();if(!t)return;let ty=def||"",cy=defc||"";const m=t.match(/^([^:\-]{2,24}?)\s*[:\-]\s*(.+)$/);if(m){const w=m[1].trim().toLowerCase().replace(/s$/,""),sl=mlSlots().find(z=>z[1].toLowerCase().replace(/s$/,"")===w);if(sl){ty=sl[0];t=m[2].trim()}else{const ct=mlCats().find(z=>z[1].toLowerCase().replace(/s$/,"")===w);if(ct){cy=ct[0];t=m[2].trim()}}}t=t.slice(0,120);if(!t||have.has(t.toLowerCase()))return;have.add(t.toLowerCase());lib.push({id:mlId(),name:t,t:ty,c:cy});n++});
  if(n)persist();return n}
-const ML_QUICK=["Second breakfast","Brunch","Afternoon snack","Supper","Pre-workout","Post-workout"];
-const ML_CQUICK=["Chicken","Rice","Eggs","Fast food","Leftovers","Healthy"];
 function mlListEdit(key,def,fn){if(!Array.isArray(S[key])||!S[key].length)S[key]=def.map(x=>x.slice());fn(S[key]);persist();mlRender()}
+let mlSubFor=null;
 function mlEditCard(o){
- const card=mk("div","mcard rmcard mlib mltm"),h=mk("div","mlh");h.append(mk("b",null,o.title));card.append(h);
- const sl=o.list();
- sl.forEach(([k,name],ix)=>{const r=mk("div","mls2"),n=mk("input","mln"),up=mk("button","mlmv","\u2191"),dn=mk("button","mlmv","\u2193"),dl=mk("button","rmx","\u00d7");
-  n.type="text";n.value=name;n.maxLength=30;n.setAttribute("aria-label",o.one+" name");
-  n.onchange=()=>{const v=n.value.trim();if(!v){n.value=name;return}mlListEdit(o.key,o.def,a=>{const z=a.find(q=>q[0]===k);if(z)z[1]=v})};n.onkeydown=e=>{if(e.key==="Enter")n.blur()};
-  up.type=dn.type=dl.type="button";up.setAttribute("aria-label","Move up");dn.setAttribute("aria-label","Move down");up.disabled=ix===0;dn.disabled=ix===sl.length-1;
-  up.onclick=()=>mlListEdit(o.key,o.def,a=>{const i=a.findIndex(q=>q[0]===k);if(i>0)a.splice(i-1,0,a.splice(i,1)[0])});dn.onclick=()=>mlListEdit(o.key,o.def,a=>{const i=a.findIndex(q=>q[0]===k);if(i>=0&&i<a.length-1)a.splice(i+1,0,a.splice(i,1)[0])});
-  dl.setAttribute("aria-label","Delete");dl.disabled=sl.length<2;let aT;const un=()=>{clearTimeout(aT);dl.dataset.arm="";dl.textContent="\u00d7";dl.classList.remove("arm")};
+ const card=mk("div","mcard rmcard mlib mltm"),all=o.list(),tops=all.filter(z=>!z[2]),open=mlMg.has(o.key);
+ const hb=mk("button","mlmg"+(open?" on":""));hb.type="button";hb.setAttribute("aria-expanded",String(open));
+ const ht=mk("span","mlmgt");ht.append(mk("b",null,o.title),mk("em",null,tops.map(z=>z[1]).join(", ")));
+ hb.append(ht);hb.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M4 2l5 4-5 4z"/></svg>');
+ hb.onclick=()=>{open?mlMg.delete(o.key):mlMg.add(o.key);mlRender()};card.append(hb);if(!open)return card;
+ const row=(z,sibs,ix,sub)=>{const [k,name]=z,r=mk("div","mls2"+(sub?" mlsub":"")),n=mk("input","mln"),up=mk("button","mlmv","\u2191"),dn=mk("button","mlmv","\u2193"),dl=mk("button","rmx","\u00d7");
+  n.type="text";n.value=name;n.maxLength=30;n.setAttribute("aria-label",(sub?"Sub-category":o.one)+" name");
+  n.onchange=()=>{const v=n.value.trim();if(!v){n.value=name;return}mlListEdit(o.key,o.def,a=>{const q=a.find(w=>w[0]===k);if(q)q[1]=v})};n.onkeydown=e=>{if(e.key==="Enter")n.blur()};
+  up.type=dn.type=dl.type="button";up.setAttribute("aria-label","Move up");dn.setAttribute("aria-label","Move down");up.disabled=ix===0;dn.disabled=ix===sibs.length-1;
+  const mv=d=>mlListEdit(o.key,o.def,a=>{const t=sibs[ix+d];if(!t)return;const i1=a.findIndex(w=>w[0]===k),m=a.splice(i1,1)[0],i2=a.findIndex(w=>w[0]===t[0]);a.splice(d<0?i2:i2+1,0,m)});
+  up.onclick=()=>mv(-1);dn.onclick=()=>mv(1);
+  dl.setAttribute("aria-label","Delete");dl.disabled=!sub&&all.filter(q=>!q[2]).length<2;let aT;const un=()=>{clearTimeout(aT);dl.dataset.arm="";dl.textContent="\u00d7";dl.classList.remove("arm")};
   dl.onclick=()=>{if(!dl.dataset.arm){dl.dataset.arm="1";dl.textContent="Delete?";dl.classList.add("arm");clearTimeout(aT);aT=setTimeout(un,3000);return}clearTimeout(aT);
-   mlListEdit(o.key,o.def,a=>{const i=a.findIndex(q=>q[0]===k);if(i>=0)a.splice(i,1);o.del(k)})};dl.onblur=()=>setTimeout(un,150);
-  r.append(n,up,dn,dl);card.append(r)});
+   mlListEdit(o.key,o.def,a=>{const gone=[k].concat(a.filter(q=>q[2]===k).map(q=>q[0]));for(let m=a.length-1;m>=0;m--)if(gone.includes(a[m][0]))a.splice(m,1);o.del(gone)})};dl.onblur=()=>setTimeout(un,150);
+  r.append(n);if(o.sub&&!sub){const sb=mk("button","mlmv mlsb","+");sb.type="button";sb.title="Add a sub-category";sb.setAttribute("aria-label","Add a sub-category to "+name);sb.onclick=()=>{mlSubFor=mlSubFor===k?null:k;mlFoc="sub";mlRender()};r.append(sb)}
+  r.append(up,dn,dl);return r};
+ tops.forEach((z,ix)=>{card.append(row(z,tops,ix,false));
+  if(o.sub){const kids=all.filter(q=>q[2]===z[0]);kids.forEach((c,ci)=>card.append(row(c,kids,ci,true)));
+   if(mlSubFor===z[0]){const ar=mk("div","rmr rma mlsub"),pl=mk("span","rmp","+"),i=mk("input","rmt");i.type="text";i.placeholder="Add a sub-category";i.maxLength=30;i.dataset.msub="1";i.setAttribute("aria-label","Add a sub-category of "+z[1]);
+    const add=()=>{const v=i.value.trim();i.value="";if(!v||mlCats().some(q=>q[2]===z[0]&&q[1].toLowerCase()===v.toLowerCase()))return false;mlListEdit(o.key,o.def,a=>a.push(["x"+Date.now().toString(36)+Math.random().toString(36).slice(2,4),v,z[0]]));return true};
+    i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();mlFoc="sub";add()}else if(e.key==="Escape"){e.stopPropagation();mlSubFor=null;mlRender()}};
+    i.onblur=()=>setTimeout(()=>{if(i.value.trim())add();else if(i.isConnected&&mlSubFor===z[0]&&document.activeElement!==i){mlSubFor=null;mlRender()}},120);ar.append(pl,i);card.append(ar)}}});
  const ar=mk("div","rmr rma"),pl=mk("span","rmp","+"),i=mk("input","rmt");i.type="text";i.placeholder="Add a "+o.one;i.maxLength=30;i.setAttribute("aria-label","Add a "+o.one);
- const add=v=>{v=(v||"").trim();if(!v||o.list().some(z=>z[1].toLowerCase()===v.toLowerCase()))return false;mlListEdit(o.key,o.def,a=>a.push(["x"+Date.now().toString(36)+Math.random().toString(36).slice(2,4),v]));return true};
+ const add=v=>{v=(v||"").trim();i.value="";if(!v||o.list().some(z=>!z[2]&&z[1].toLowerCase()===v.toLowerCase()))return false;mlListEdit(o.key,o.def,a=>a.push(["x"+Date.now().toString(36)+Math.random().toString(36).slice(2,4),v]));return true};
  i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add(i.value)}};i.onblur=()=>{if(i.value.trim())add(i.value)};ar.append(pl,i);card.append(ar);
- const qs=o.quick.filter(n=>!sl.some(z=>z[1].toLowerCase()===n.toLowerCase()));
- if(qs.length){const ch=mk("div","mlchips mlq");qs.forEach(n=>{const b=mk("button",null,"+ "+n);b.type="button";b.onclick=()=>add(n);ch.append(b)});card.append(ch)}
  return card}
-const mlTimesCard=()=>mlEditCard({title:"Meal times",one:"meal time",key:"mslots",def:ML_DEF,list:mlSlots,quick:ML_QUICK,del:k=>{Object.keys(S.meals||{}).forEach(ds=>{delete S.meals[ds][k];mlTidy(ds)});(S.mlib||[]).forEach(x=>{if(x.t===k)x.t=""})}});
-const mlTypesCard=()=>mlEditCard({title:"Meal types",one:"meal type",key:"mtypes",def:ML_CDEF,list:mlCats,quick:ML_CQUICK,del:k=>{(S.mlib||[]).forEach(x=>{if(x.c===k)x.c=""});if(mlCF===k)mlCF="all"}});
+const mlTimesCard=()=>mlEditCard({title:"Meal times",one:"meal time",key:"mslots",def:ML_DEF,list:mlSlots,del:ids=>{Object.keys(S.meals||{}).forEach(ds=>{ids.forEach(k=>delete S.meals[ds][k]);mlTidy(ds)});(S.mlib||[]).forEach(x=>{if(ids.includes(x.t))x.t=""})}});
+const mlTypesCard=()=>mlEditCard({title:"Meal types",one:"meal type",key:"mtypes",def:ML_CDEF,list:mlCats,sub:true,del:ids=>{(S.mlib||[]).forEach(x=>{if(ids.includes(x.c))x.c=""});if(ids.includes(mlCF))mlCF="all"}});
 function mlSel(list,none,val,label){const sl=document.createElement("select");sl.setAttribute("aria-label",label);[["",none]].concat(list).forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;sl.append(o)});sl.value=val||"";if(sl.value!==(val||""))sl.value="";return sl}
+function mlTagPick(title,opts,cur,on){const {sh,close}=mlSheet(""),l=mk("div","mlpl");sh.append(mk("h3",null,title),l);
+ opts.forEach(o=>{const b=mk("button","mlpi"+(o.sub?" mlpis":"")+(o.v===cur?" on":""));b.type="button";b.append(mk("span",null,o.l),mk("small",null,(o.n!=null?o.n:"")+(o.v===cur?"  \u2713":"")));b.onclick=()=>{close();on(o.v)};l.append(b)})}
+function mlSlotOpts(f,lib){const a=mlSlots().map(([k,n])=>({v:k,l:n,n:f?lib.filter(x=>x.t===k).length:null}));
+ return f?[{v:"all",l:"All meal times",n:lib.length}].concat(a,[{v:"none",l:"No meal time",n:lib.filter(x=>!x.t).length}]):[{v:"",l:"No meal time"}].concat(a)}
+function mlCatOpts2(f,lib){const all=mlCats(),o=[];
+ all.filter(z=>!z[2]).forEach(z=>{o.push({v:z[0],l:z[1],n:f?lib.filter(x=>mlCMatch(x,z[0])).length:null});all.filter(c=>c[2]===z[0]).forEach(c=>o.push({v:c[0],l:c[1],sub:1,n:f?lib.filter(x=>x.c===c[0]).length:null}))});
+ return f?[{v:"all",l:"All meal types",n:lib.length}].concat(o,[{v:"none",l:"No type",n:lib.filter(x=>!x.c).length}]):[{v:"",l:"No type"}].concat(o)}
+function mlPill(kind,get,set,lib){const b=mk("button","mlpill "+kind);b.type="button";
+ const up=()=>{const v=get(),nm=kind==="t"?(mlSlots().find(z=>z[0]===v)||[])[1]:mlCatName(v);b.textContent=nm||(kind==="t"?"+ Time":"+ Type");b.classList.toggle("emp",!nm);b.setAttribute("aria-label",(kind==="t"?"Meal time: ":"Meal type: ")+(nm||"none")+". Change")};
+ b.onclick=()=>mlTagPick(kind==="t"?"Meal time":"Meal type",kind==="t"?mlSlotOpts(false,lib):mlCatOpts2(false,lib),get(),v=>{set(v);up()});up();return b}
 function mlRenderLib(){
- const el=$("mlList");if(!el)return;const lib=S.mlib||(S.mlib=[]);el.textContent="";$("mlCount").textContent=lib.length;el.append(mlTimesCard(),mlTypesCard());
+ const el=$("mlList");if(!el)return;const lib=S.mlib||(S.mlib=[]);el.textContent="";$("mlCount").textContent=lib.length;
  const card=mk("div","mcard rmcard mlib"),h=mk("div","mlh");h.append(mk("b",null,"Meal library"));
  const bt=mk("div","mlbtns"),many=mk("button",null,"Add many"),fill=mk("button","pri","Fill plan");many.type=fill.type="button";fill.onclick=()=>mlFillSheet();bt.append(many,fill);h.append(bt);card.append(h);
  const dT=()=>mlTF==="all"||mlTF==="none"?"":mlTF,dC=()=>mlCF==="all"||mlCF==="none"?"":mlCF;
  const box=mk("div","mlmany");box.hidden=true;const ta=document.createElement("textarea");ta.placeholder="One meal per line. New meals get the selected meal time and type. Or write one first, e.g. Dinner: Pasta";ta.setAttribute("aria-label","Paste meals, one per line");
  const ok=mk("button","mlgo pri","Add to library");ok.type="button";ok.style.marginTop="8px";ok.onclick=()=>{mlAddMany(ta.value,dT(),dC());ta.value="";box.hidden=true;mlQ="";mlRender()};
  box.append(ta,ok);many.onclick=()=>{box.hidden=!box.hidden;if(!box.hidden)ta.focus()};card.append(box);
- const ar=mk("div","rmr rma"),pl=mk("span","rmp","+"),i=mk("input","rmt");i.type="text";i.placeholder="Add a meal";i.maxLength=120;i.setAttribute("aria-label","Add a meal to the library");ar.append(pl,i);card.append(ar);
- const sw=mk("div","mlsel"),ts=mlSel(mlSlots(),"Any time",dT(),"Meal time for new meals"),cs=mlSel(mlCats(),"No type",dC(),"Meal type for new meals");sw.append(ts,cs);card.append(sw);
- const add=()=>{const v=i.value.trim();if(!v)return false;if(!mlAddMany(v,ts.value,cs.value))return false;i.value="";return true};
- i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(add()){mlFoc="lib";mlRender()}}};i.onblur=()=>setTimeout(()=>{if(i.value.trim()&&!card.contains(document.activeElement)&&add())mlRender()},0);
- const chips=(items,cur,set,cnt,noneLabel,allLabel)=>{const ch=mk("div","mlchips mltf");[["all",allLabel]].concat(items,[["none",noneLabel]]).forEach(([k,n])=>{const c=cnt(k);if(k==="none"&&!c&&cur!==k)return;const b=mk("button",cur===k?"on":"",n+" \u00b7 "+c);b.type="button";b.setAttribute("aria-pressed",String(cur===k));b.onclick=()=>{set(k);mlRender()};ch.append(b)});return ch};
- card.append(mk("span","mlfl","Meal time"),chips(mlSlots(),mlTF,k=>{mlTF=k},k=>k==="all"?lib.length:k==="none"?lib.filter(x=>!x.t).length:lib.filter(x=>x.t===k).length,"Any time","All"),
-  mk("span","mlfl","Meal type"),chips(mlCats(),mlCF,k=>{mlCF=k},k=>k==="all"?lib.length:k==="none"?lib.filter(x=>!x.c).length:lib.filter(x=>x.c===k).length,"No type","All"));
+ const ar=mk("div","mlnew"),pl=mk("button","mlplus","+"),i=mk("input","rmt");pl.type="button";pl.setAttribute("aria-label","Add meal");i.type="text";i.placeholder="Add a meal";i.maxLength=120;i.setAttribute("aria-label","Add a meal to the library");
+ let nt=dT(),nc=dC(),skip=0;const hold=()=>{skip=1;setTimeout(()=>{skip=0},600)};
+ const tp=mlPill("t",()=>nt,v=>{nt=v},lib),cp=mlPill("c",()=>nc,v=>{nc=v},lib),tg=mk("div","mltags");[tp,cp].forEach(b=>b.addEventListener("pointerdown",hold));pl.addEventListener("pointerdown",hold);tg.append(tp,cp);
+ const rw=mk("div","mlnr");rw.append(pl,i);ar.append(rw,tg);card.append(ar);
+ const add=()=>{const v=i.value.trim();if(!v)return false;if(!mlAddMany(v,nt,nc))return false;i.value="";return true};
+ pl.onclick=()=>{if(add()){mlFoc="lib";mlRender()}else i.focus()};
+ i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(add()){mlFoc="lib";mlRender()}}};i.onblur=()=>setTimeout(()=>{if(i.value.trim()&&!skip&&!document.querySelector(".mlpk")&&add())mlRender()},0);
+ const fb=mk("div","mlfb"),fl=(kind,cur,set,opts,nm)=>{const b=mk("button","mlflt"+(cur!=="all"?" on":""));b.type="button";b.innerHTML='<span></span><svg viewBox="0 0 12 12" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M2 4l4 4 4-4z"/></svg>';b.firstChild.textContent=nm;b.setAttribute("aria-label",(kind==="t"?"Filter by meal time: ":"Filter by meal type: ")+nm);b.onclick=()=>mlTagPick(kind==="t"?"Filter by meal time":"Filter by meal type",opts,cur,v=>{set(v);mlRender()});return b};
+ const tn=mlTF==="all"?"All meal times":mlTF==="none"?"No meal time":(mlSlots().find(z=>z[0]===mlTF)||[])[1]||"All meal times",cn=mlCF==="all"?"All meal types":mlCF==="none"?"No type":mlCatName(mlCF)||"All meal types";
+ fb.append(fl("t",mlTF,v=>{mlTF=v},mlSlotOpts(true,lib),tn),fl("c",mlCF,v=>{mlCF=v},mlCatOpts2(true,lib),cn));card.append(fb);
  let q=null;if(lib.length>8){q=mk("input","mlsr");q.type="search";q.placeholder="Search meals";q.value=mlQ;q.setAttribute("aria-label","Search meals");card.append(q)}
  const lst=mk("div","mllist");card.append(lst);
- const draw=()=>{lst.textContent="";const t=mlQ.trim().toLowerCase(),a=lib.filter(x=>(!t||x.name.toLowerCase().includes(t))&&(mlTF==="all"||(mlTF==="none"?!x.t:x.t===mlTF))&&(mlCF==="all"||(mlCF==="none"?!x.c:x.c===mlCF)));
+ const draw=()=>{lst.textContent="";const t=mlQ.trim().toLowerCase(),a=lib.filter(x=>(!t||x.name.toLowerCase().includes(t))&&(mlTF==="all"||(mlTF==="none"?!x.t:x.t===mlTF))&&mlCMatch(x,mlCF));
   if(!lib.length)lst.append(mk("p","mlhint","Add the meals you cook often, then pick them in the Day or Week view or fill a whole plan at once."));
   else if(!a.length)lst.append(mk("p","mlhint","No meals match."));
-  a.forEach(x=>{const r=mk("div","mls2 mlr3"),n=mk("input","mln"),dl=mk("button","rmx","\u00d7"),sw=mk("div","mlsel"),a1=mlSel(mlSlots(),"Any time",x.t,"Meal time"),a2=mlSel(mlCats(),"No type",x.c,"Meal type");n.type="text";n.value=x.name;n.maxLength=120;n.setAttribute("aria-label","Meal name");
+  a.forEach(x=>{const r=mk("div","mlm"),top=mk("div","mlmt"),n=mk("input","mln"),dl=mk("button","rmx","\u00d7"),tg=mk("div","mltags");n.type="text";n.value=x.name;n.maxLength=120;n.setAttribute("aria-label","Meal name");
    n.onchange=()=>{const v=n.value.trim();if(!v){n.value=x.name;return}x.name=v;persist()};n.onkeydown=e=>{if(e.key==="Enter")n.blur()};
-   a1.onchange=()=>{x.t=a1.value;persist()};a2.onchange=()=>{x.c=a2.value;persist()};sw.append(a1,a2);
+   tg.append(mlPill("t",()=>x.t||"",v=>{x.t=v;persist()},lib),mlPill("c",()=>x.c||"",v=>{x.c=v;persist()},lib));
    dl.type="button";dl.setAttribute("aria-label","Delete");let aT;const un=()=>{clearTimeout(aT);dl.dataset.arm="";dl.textContent="\u00d7";dl.classList.remove("arm")};
    dl.onclick=()=>{if(!dl.dataset.arm){dl.dataset.arm="1";dl.textContent="Delete?";dl.classList.add("arm");clearTimeout(aT);aT=setTimeout(un,3000);return}clearTimeout(aT);const ix=lib.indexOf(x);if(ix>=0)lib.splice(ix,1);persist();mlRender()};dl.onblur=()=>setTimeout(un,150);
-   r.append(n,dl,sw);lst.append(r)})};
+   top.append(n,dl);r.append(top,tg);lst.append(r)})};
  if(q)q.oninput=()=>{mlQ=q.value;draw()};
- draw();el.append(card);
- if(mlFoc==="lib"){mlFoc=null;i.focus()}}
+ draw();el.append(card,mlTimesCard(),mlTypesCard());
+ if(mlFoc==="lib"){mlFoc=null;i.focus()}if(mlFoc==="sub"){mlFoc=null;const q=el.querySelector("[data-msub]");if(q)q.focus()}}
 $("mlvD").onclick=()=>{mlView="day";mlDs=weekIdx(mlDs)===mlWk?mlDs:ymd(new Date(weekBase().getFullYear(),weekBase().getMonth(),weekBase().getDate()+7*mlWk));mlRender();window.scrollTo(0,0)};$("mlvW").onclick=()=>{mlView="week";mlWk=weekIdx(mlDs);mlRender();window.scrollTo(0,0)};$("mlvL").onclick=()=>{mlView="lib";mlRender();window.scrollTo(0,0)};
 $("mlToday").onclick=mlGoToday;$("mlPrev").onclick=()=>mlShift(-1);$("mlNext").onclick=()=>mlShift(1);$("mlLab").onclick=mlGoToday;
 mlRender();
