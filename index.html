@@ -714,7 +714,15 @@ body.meals>*:not(.tabs):not(.ubar):not(.mealp):not(.mlpk):not(.tpage):not(.ov):n
 .mltm .mlmg.on{padding-bottom:6px}
 .mlmg svg{width:12px!important;height:12px!important}.mlflt svg{width:9px!important;height:9px!important}
 .mlib .mlbtns{flex:none}.mlib .mlbtns button{white-space:nowrap}
-.mlpk .mlpi.on{color:var(--accent);font-weight:700}.mlpk .mlpis{padding-left:22px}
+.mlpk .mlmh{display:flex;align-items:center;justify-content:space-between;gap:10px}.mlpk .mlmh h3{margin:0}
+.mlpk .mlclr{border:0;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:700;padding:6px 4px;cursor:pointer}.mlpk .mlclr:disabled{opacity:.35}
+.mlpk .mlck{justify-content:flex-start;gap:12px}.mlpk .mlck span{flex:1}
+.mlbx{flex:none;width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--line);position:relative;background:var(--bg)}
+.mlck.on .mlbx{background:var(--accent);box-shadow:none}.mlck.on .mlbx:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mlpk .mlrw{display:flex;align-items:center;border-top:1px solid var(--line)}.mlpk .mlrw .mlpi{flex:1;min-width:0;border-top:0}
+.mlpk .mlex{flex:none;border:0;background:none;color:var(--mute);width:40px;height:40px;margin-right:-6px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:10px}
+.mlpk .mlex svg{width:12px!important;height:12px!important;transition:transform .15s}.mlpk .mlex.on svg{transform:rotate(180deg)}
+.mlpk .mlpi.on{color:var(--accent);font-weight:700}.mlpk .mlpi.mlpis{padding-left:24px}
 .mlib .mlh b{white-space:nowrap}
 .mlib .mls2 input.mln{color:var(--ink)!important}
 .mlib .mls2 select,.mlpk select{background-color:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
@@ -2327,7 +2335,7 @@ function rmRender(){
 $("rmToday").onclick=rmGoToday;$("rmPrev").onclick=()=>rmShift(-1);$("rmNext").onclick=()=>rmShift(1);$("rmLab").onclick=rmGoToday;
 rmRender();
 // ===== Meals (weekly) =====
-let mlMg=new Set(),mlClosed=new Set(),mlWk=0,mlFoc=null,mlView="week",mlQ="",mlTF="all",mlCF="all",mlDs=ymd(new Date());
+let mlMg=new Set(),mlClosed=new Set(),mlWk=0,mlFoc=null,mlView="week",mlQ="",mlTF=new Set(),mlCF=new Set(),mlDs=ymd(new Date());
 const ML_DEF=[["b","Breakfast"],["l","Lunch"],["d","Dinner"],["s","Snacks"]];
 const mlSlots=()=>Array.isArray(S.mslots)&&S.mslots.length?S.mslots:ML_DEF;
 const mlTy=()=>[["","Any"]].concat(mlSlots());
@@ -2452,16 +2460,30 @@ function mlEditCard(o){
  const add=v=>{v=(v||"").trim();i.value="";if(!v||o.list().some(z=>!z[2]&&z[1].toLowerCase()===v.toLowerCase()))return false;mlListEdit(o.key,o.def,a=>a.push(["x"+Date.now().toString(36)+Math.random().toString(36).slice(2,4),v]));return true};
  i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add(i.value)}};i.onblur=()=>{if(i.value.trim())add(i.value)};ar.append(pl,i);card.append(ar);
  return card}
-const mlTimesCard=()=>mlEditCard({title:"Meal times",one:"meal time",key:"mslots",def:ML_DEF,list:mlSlots,del:ids=>{Object.keys(S.meals||{}).forEach(ds=>{ids.forEach(k=>delete S.meals[ds][k]);mlTidy(ds)});(S.mlib||[]).forEach(x=>{if(ids.includes(x.t))x.t=""})}});
-const mlTypesCard=()=>mlEditCard({title:"Meal types",one:"meal type",key:"mtypes",def:ML_CDEF,list:mlCats,sub:true,del:ids=>{(S.mlib||[]).forEach(x=>{if(ids.includes(x.c))x.c=""});if(ids.includes(mlCF))mlCF="all"}});
+const mlTimesCard=()=>mlEditCard({title:"Meal times",one:"meal time",key:"mslots",def:ML_DEF,list:mlSlots,del:ids=>{Object.keys(S.meals||{}).forEach(ds=>{ids.forEach(k=>delete S.meals[ds][k]);mlTidy(ds)});(S.mlib||[]).forEach(x=>{if(ids.includes(x.t))x.t=""});ids.forEach(k=>mlTF.delete(k))}});
+const mlTypesCard=()=>mlEditCard({title:"Meal types",one:"meal type",key:"mtypes",def:ML_CDEF,list:mlCats,sub:true,del:ids=>{(S.mlib||[]).forEach(x=>{if(ids.includes(x.c))x.c=""});ids.forEach(k=>mlCF.delete(k))}});
 function mlSel(list,none,val,label){const sl=document.createElement("select");sl.setAttribute("aria-label",label);[["",none]].concat(list).forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;sl.append(o)});sl.value=val||"";if(sl.value!==(val||""))sl.value="";return sl}
+function mlRowEx(b,o,ex,redraw){const w=mk("div","mlrw"+(o.sub?" mlrs":""));w.append(b);
+ if(o.kids&&o.kids.length){const x=mk("button","mlex"+(ex.has(o.v)?" on":""));x.type="button";x.setAttribute("aria-expanded",String(ex.has(o.v)));x.setAttribute("aria-label",(ex.has(o.v)?"Hide":"Show")+" sub-categories of "+o.l);
+  x.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4z" fill="currentColor"/></svg>';x.onclick=e=>{e.stopPropagation();ex.has(o.v)?ex.delete(o.v):ex.add(o.v);redraw()};w.append(x)}return w}
 function mlTagPick(title,opts,cur,on){const {sh,close}=mlSheet(""),l=mk("div","mlpl");sh.append(mk("h3",null,title),l);
- opts.forEach(o=>{const b=mk("button","mlpi"+(o.sub?" mlpis":"")+(o.v===cur?" on":""));b.type="button";b.append(mk("span",null,o.l),mk("small",null,(o.n!=null?o.n:"")+(o.v===cur?"  \u2713":"")));b.onclick=()=>{close();on(o.v)};l.append(b)})}
+ const ex=new Set(opts.filter(o=>o.sub&&o.v===cur).map(o=>o.par));
+ const draw=()=>{l.textContent="";opts.forEach(o=>{if(o.sub&&!ex.has(o.par))return;const b=mk("button","mlpi"+(o.sub?" mlpis":"")+(o.v===cur?" on":""));b.type="button";b.append(mk("span",null,o.l),mk("small",null,(o.n!=null?o.n:"")+(o.v===cur?"  \u2713":"")));b.onclick=()=>{close();on(o.v)};l.append(mlRowEx(b,o,ex,draw))})};draw()}
+function mlMultiPick(title,opts,set,on){const {sh,close}=mlSheet("");const hd=mk("div","mlmh"),clr=mk("button","mlclr","Clear");clr.type="button";hd.append(mk("h3",null,title),clr);const l=mk("div","mlpl");sh.append(hd,l);
+ const done=mk("button","mlgo pri","Done");done.type="button";done.onclick=()=>{close();on()};sh.append(done);
+ const ex=new Set(opts.filter(o=>o.sub&&set.has(o.v)).map(o=>o.par));
+ const draw=()=>{l.textContent="";clr.disabled=!set.size;opts.forEach(o=>{if(o.sub&&!ex.has(o.par))return;const b=mk("button","mlpi mlck"+(o.sub?" mlpis":"")+(set.has(o.v)?" on":""));b.type="button";b.setAttribute("role","checkbox");b.setAttribute("aria-checked",String(set.has(o.v)));
+  b.append(mk("i","mlbx"),mk("span",null,o.l),mk("small",null,String(o.n)));
+  b.onclick=()=>{const was=set.has(o.v);if(was)set.delete(o.v);else set.add(o.v);
+   if(o.kids)o.kids.forEach(k=>was?set.delete(k):set.add(k));
+   if(o.par&&was)set.delete(o.par);
+   draw();on()};l.append(mlRowEx(b,o,ex,draw))})};
+ clr.onclick=()=>{set.clear();draw();on()};draw()}
 function mlSlotOpts(f,lib){const a=mlSlots().map(([k,n])=>({v:k,l:n,n:f?lib.filter(x=>x.t===k).length:null}));
- return f?[{v:"all",l:"All meal times",n:lib.length}].concat(a,[{v:"none",l:"No meal time",n:lib.filter(x=>!x.t).length}]):[{v:"",l:"No meal time"}].concat(a)}
+ return f?[{v:"all",l:"All meal times",n:lib.length}].concat(a,[{v:"-",l:"No meal time",n:lib.filter(x=>!x.t).length}]):[{v:"",l:"No meal time"}].concat(a)}
 function mlCatOpts2(f,lib){const all=mlCats(),o=[];
- all.filter(z=>!z[2]).forEach(z=>{o.push({v:z[0],l:z[1],n:f?lib.filter(x=>mlCMatch(x,z[0])).length:null});all.filter(c=>c[2]===z[0]).forEach(c=>o.push({v:c[0],l:c[1],sub:1,n:f?lib.filter(x=>x.c===c[0]).length:null}))});
- return f?[{v:"all",l:"All meal types",n:lib.length}].concat(o,[{v:"none",l:"No type",n:lib.filter(x=>!x.c).length}]):[{v:"",l:"No type"}].concat(o)}
+ all.filter(z=>!z[2]).forEach(z=>{o.push({v:z[0],l:z[1],n:f?lib.filter(x=>mlCMatch(x,z[0])).length:null,kids:all.filter(c=>c[2]===z[0]).map(c=>c[0])});all.filter(c=>c[2]===z[0]).forEach(c=>o.push({v:c[0],l:c[1],sub:1,par:z[0],n:f?lib.filter(x=>x.c===c[0]).length:null}))});
+ return f?[{v:"all",l:"All meal types",n:lib.length}].concat(o,[{v:"-",l:"No type",n:lib.filter(x=>!x.c).length}]):[{v:"",l:"No type"}].concat(o)}
 function mlPill(kind,get,set,lib){const b=mk("button","mlpill "+kind);b.type="button";
  const up=()=>{const v=get(),nm=kind==="t"?(mlSlots().find(z=>z[0]===v)||[])[1]:mlCatName(v);b.textContent=nm||(kind==="t"?"+ Time":"+ Type");b.classList.toggle("emp",!nm);b.setAttribute("aria-label",(kind==="t"?"Meal time: ":"Meal type: ")+(nm||"none")+". Change")};
  b.onclick=()=>mlTagPick(kind==="t"?"Meal time":"Meal type",kind==="t"?mlSlotOpts(false,lib):mlCatOpts2(false,lib),get(),v=>{set(v);up()});up();return b}
@@ -2469,7 +2491,7 @@ function mlRenderLib(){
  const el=$("mlList");if(!el)return;const lib=S.mlib||(S.mlib=[]);el.textContent="";$("mlCount").textContent=lib.length;
  const card=mk("div","mcard rmcard mlib"),h=mk("div","mlh");h.append(mk("b",null,"Meal library"));
  const bt=mk("div","mlbtns"),many=mk("button",null,"Add many"),fill=mk("button","pri","Fill plan");many.type=fill.type="button";fill.onclick=()=>mlFillSheet();bt.append(many,fill);h.append(bt);card.append(h);
- const dT=()=>mlTF==="all"||mlTF==="none"?"":mlTF,dC=()=>mlCF==="all"||mlCF==="none"?"":mlCF;
+ const one=z=>z.size===1&&!z.has("-")?[...z][0]:"",dT=()=>one(mlTF),dC=()=>one(mlCF);
  const box=mk("div","mlmany");box.hidden=true;const ta=document.createElement("textarea");ta.placeholder="One meal per line. New meals get the selected meal time and type. Or write one first, e.g. Dinner: Pasta";ta.setAttribute("aria-label","Paste meals, one per line");
  const ok=mk("button","mlgo pri","Add to library");ok.type="button";ok.style.marginTop="8px";ok.onclick=()=>{mlAddMany(ta.value,dT(),dC());ta.value="";box.hidden=true;mlQ="";mlRender()};
  box.append(ta,ok);many.onclick=()=>{box.hidden=!box.hidden;if(!box.hidden)ta.focus()};card.append(box);
@@ -2480,12 +2502,14 @@ function mlRenderLib(){
  const add=()=>{const v=i.value.trim();if(!v)return false;if(!mlAddMany(v,nt,nc))return false;i.value="";return true};
  pl.onclick=()=>{if(add()){mlFoc="lib";mlRender()}else i.focus()};
  i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(add()){mlFoc="lib";mlRender()}}};i.onblur=()=>setTimeout(()=>{if(i.value.trim()&&!skip&&!document.querySelector(".mlpk")&&add())mlRender()},0);
- const fb=mk("div","mlfb"),fl=(kind,cur,set,opts,nm)=>{const b=mk("button","mlflt"+(cur!=="all"?" on":""));b.type="button";b.innerHTML='<span></span><svg viewBox="0 0 12 12" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M2 4l4 4 4-4z"/></svg>';b.firstChild.textContent=nm;b.setAttribute("aria-label",(kind==="t"?"Filter by meal time: ":"Filter by meal type: ")+nm);b.onclick=()=>mlTagPick(kind==="t"?"Filter by meal time":"Filter by meal type",opts,cur,v=>{set(v);mlRender()});return b};
- const tn=mlTF==="all"?"All meal times":mlTF==="none"?"No meal time":(mlSlots().find(z=>z[0]===mlTF)||[])[1]||"All meal times",cn=mlCF==="all"?"All meal types":mlCF==="none"?"No type":mlCatName(mlCF)||"All meal types";
- fb.append(fl("t",mlTF,v=>{mlTF=v},mlSlotOpts(true,lib),tn),fl("c",mlCF,v=>{mlCF=v},mlCatOpts2(true,lib),cn));card.append(fb);
+ const fb=mk("div","mlfb");
+ const lab=(z,all,nm)=>{if(!z.size)return all;const a=[...z].map(k=>k==="-"?"None":nm(k));return a[0]+(a.length>1?" +"+(a.length-1):"")};
+ const tn=lab(mlTF,"All meal times",k=>(mlSlots().find(z=>z[0]===k)||[])[1]||"?"),cn=lab(mlCF,"All meal types",k=>mlCatName(k)||"?");
+ const fl=(kind,z,nm)=>{const b=mk("button","mlflt"+(z.size?" on":""));b.type="button";b.innerHTML='<span></span><svg viewBox="0 0 12 12" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M2 4l4 4 4-4z"/></svg>';b.firstChild.textContent=nm;b.setAttribute("aria-label",(kind==="t"?"Filter by meal time: ":"Filter by meal type: ")+nm);b.onclick=()=>mlMultiPick(kind==="t"?"Meal times":"Meal types",kind==="t"?mlSlotOpts(true,lib).slice(1):mlCatOpts2(true,lib).slice(1),z,()=>{mlRender()});return b};
+ fb.append(fl("t",mlTF,tn),fl("c",mlCF,cn));card.append(fb);
  let q=null;if(lib.length>8){q=mk("input","mlsr");q.type="search";q.placeholder="Search meals";q.value=mlQ;q.setAttribute("aria-label","Search meals");card.append(q)}
  const lst=mk("div","mllist");card.append(lst);
- const draw=()=>{lst.textContent="";const t=mlQ.trim().toLowerCase(),a=lib.filter(x=>(!t||x.name.toLowerCase().includes(t))&&(mlTF==="all"||(mlTF==="none"?!x.t:x.t===mlTF))&&mlCMatch(x,mlCF));
+ const draw=()=>{lst.textContent="";const t=mlQ.trim().toLowerCase(),a=lib.filter(x=>(!t||x.name.toLowerCase().includes(t))&&(!mlTF.size||mlTF.has(x.t||"-"))&&(!mlCF.size||mlCF.has(x.c||"-")));
   if(!lib.length)lst.append(mk("p","mlhint","Add the meals you cook often, then pick them in the Day or Week view or fill a whole plan at once."));
   else if(!a.length)lst.append(mk("p","mlhint","No meals match."));
   a.forEach(x=>{const r=mk("div","mlm"),top=mk("div","mlmt"),n=mk("input","mln"),dl=mk("button","rmx","\u00d7"),tg=mk("div","mltags");n.type="text";n.value=x.name;n.maxLength=120;n.setAttribute("aria-label","Meal name");
