@@ -2469,7 +2469,7 @@ function mlRowEx(b,o,ex,redraw){const w=mk("div","mlrw"+(o.sub?" mlrs":""));w.ap
 function mlTagPick(title,opts,cur,on){const {sh,close}=mlSheet(""),l=mk("div","mlpl");sh.append(mk("h3",null,title),l);
  const ex=new Set(opts.filter(o=>o.sub&&o.v===cur).map(o=>o.par));
  const draw=()=>{l.textContent="";opts.forEach(o=>{if(o.sub&&!ex.has(o.par))return;const b=mk("button","mlpi"+(o.sub?" mlpis":"")+(o.v===cur?" on":""));b.type="button";b.append(mk("span",null,o.l),mk("small",null,(o.n!=null?o.n:"")+(o.v===cur?"  \u2713":"")));b.onclick=()=>{close();on(o.v)};l.append(mlRowEx(b,o,ex,draw))})};draw()}
-function mlMultiPick(title,opts,set,on){const {sh,close}=mlSheet("");const hd=mk("div","mlmh"),clr=mk("button","mlclr","Clear");clr.type="button";hd.append(mk("h3",null,title),clr);const l=mk("div","mlpl");sh.append(hd,l);
+function mlMultiPick(title,opts,set,on,empty){const {sh,close}=mlSheet("");const hd=mk("div","mlmh"),clr=mk("button","mlclr","Clear");clr.type="button";hd.append(mk("h3",null,title),clr);const l=mk("div","mlpl");sh.append(hd,l);if(!opts.length&&empty)sh.append(mk("p","mlnote",empty));
  const done=mk("button","mlgo pri","Done");done.type="button";done.onclick=()=>{close();on()};sh.append(done);
  const ex=new Set(opts.filter(o=>o.sub&&set.has(o.v)).map(o=>o.par));
  const draw=()=>{l.textContent="";clr.disabled=!set.size;opts.forEach(o=>{if(o.sub&&!ex.has(o.par))return;const b=mk("button","mlpi mlck"+(o.sub?" mlpis":"")+(set.has(o.v)?" on":""));b.type="button";b.setAttribute("role","checkbox");b.setAttribute("aria-checked",String(set.has(o.v)));
@@ -2491,6 +2491,7 @@ function mlRenderLib(){
  const el=$("mlList");if(!el)return;const lib=S.mlib||(S.mlib=[]);el.textContent="";$("mlCount").textContent=lib.length;
  const card=mk("div","mcard rmcard mlib"),h=mk("div","mlh");h.append(mk("b",null,"Meal library"));
  const bt=mk("div","mlbtns"),many=mk("button",null,"Add many"),fill=mk("button","pri","Fill plan");many.type=fill.type="button";fill.onclick=()=>mlFillSheet();bt.append(many,fill);h.append(bt);card.append(h);
+ const base=lib.filter(x=>!mlTF.size||mlTF.has(x.t||"-")),has=k=>base.some(x=>k==="-"?!x.c:x.c===k||mlCatPar(x.c)===k);[...mlCF].forEach(k=>{if(!has(k))mlCF.delete(k)});
  const one=z=>z.size===1&&!z.has("-")?[...z][0]:"",dT=()=>one(mlTF),dC=()=>one(mlCF);
  const box=mk("div","mlmany");box.hidden=true;const ta=document.createElement("textarea");ta.placeholder="One meal per line. New meals get the selected meal time and type. Or write one first, e.g. Dinner: Pasta";ta.setAttribute("aria-label","Paste meals, one per line");
  const ok=mk("button","mlgo pri","Add to library");ok.type="button";ok.style.marginTop="8px";ok.onclick=()=>{mlAddMany(ta.value,dT(),dC());ta.value="";box.hidden=true;mlQ="";mlRender()};
@@ -2505,7 +2506,7 @@ function mlRenderLib(){
  const fb=mk("div","mlfb");
  const lab=(z,all,nm)=>{if(!z.size)return all;const a=[...z].map(k=>k==="-"?"None":nm(k));return a[0]+(a.length>1?" +"+(a.length-1):"")};
  const tn=lab(mlTF,"All meal times",k=>(mlSlots().find(z=>z[0]===k)||[])[1]||"?"),cn=lab(mlCF,"All meal types",k=>mlCatName(k)||"?");
- const fl=(kind,z,nm)=>{const b=mk("button","mlflt"+(z.size?" on":""));b.type="button";b.innerHTML='<span></span><svg viewBox="0 0 12 12" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M2 4l4 4 4-4z"/></svg>';b.firstChild.textContent=nm;b.setAttribute("aria-label",(kind==="t"?"Filter by meal time: ":"Filter by meal type: ")+nm);b.onclick=()=>mlMultiPick(kind==="t"?"Meal times":"Meal types",kind==="t"?mlSlotOpts(true,lib).slice(1):mlCatOpts2(true,lib).slice(1),z,()=>{mlRender()});return b};
+ const fl=(kind,z,nm)=>{const b=mk("button","mlflt"+(z.size?" on":""));b.type="button";b.innerHTML='<span></span><svg viewBox="0 0 12 12" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M2 4l4 4 4-4z"/></svg>';b.firstChild.textContent=nm;b.setAttribute("aria-label",(kind==="t"?"Filter by meal time: ":"Filter by meal type: ")+nm);b.onclick=()=>mlMultiPick(kind==="t"?"Meal times":"Meal types",kind==="t"?mlSlotOpts(true,lib).slice(1):mlCatOpts2(true,base).slice(1).filter(o=>o.n>0||z.has(o.v)).map(o=>o.kids?Object.assign({},o,{kids:o.kids.filter(k=>has(k))}):o),z,()=>{mlRender()},kind==="t"?"":(mlTF.size?"No meal types for these meal times yet.":"No meal types in use yet."));return b};
  fb.append(fl("t",mlTF,tn),fl("c",mlCF,cn));card.append(fb);
  let q=null;if(lib.length>8){q=mk("input","mlsr");q.type="search";q.placeholder="Search meals";q.value=mlQ;q.setAttribute("aria-label","Search meals");card.append(q)}
  const lst=mk("div","mllist");card.append(lst);
